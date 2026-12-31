@@ -236,7 +236,47 @@ function initReveals() {
   els.forEach((el) => io.observe(el));
 }
 
+const COVER_STORAGE_KEY = 'edJournalCoverSeen2027';
+let coverAutoTimer = null;
+
+function turnNewspaperPage() {
+  const cover = $('paperCover');
+  if (!cover || cover.classList.contains('is-turning') || cover.classList.contains('is-done')) return;
+  if (coverAutoTimer) {
+    clearTimeout(coverAutoTimer);
+    coverAutoTimer = null;
+  }
+  cover.classList.add('is-turning');
+  try { sessionStorage.setItem(COVER_STORAGE_KEY, '1'); } catch {}
+  setTimeout(() => {
+    cover.classList.add('is-done');
+    document.body.classList.remove('ed-cover-pending');
+  }, 1250);
+}
+
+function playNewspaperCover(force = false) {
+  const cover = $('paperCover');
+  if (!cover) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  try { seen = sessionStorage.getItem(COVER_STORAGE_KEY) === '1'; } catch {}
+
+  if (!force && (reduced || seen)) {
+    cover.classList.add('is-done');
+    document.body.classList.remove('ed-cover-pending');
+    return;
+  }
+
+  cover.classList.remove('is-done', 'is-turning');
+  document.body.classList.add('ed-cover-pending');
+  if (coverAutoTimer) clearTimeout(coverAutoTimer);
+  coverAutoTimer = setTimeout(turnNewspaperPage, 3900);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  if ($('turnPageBtn')) $('turnPageBtn').addEventListener('click', turnNewspaperPage);
+  if ($('replayCoverBtn')) $('replayCoverBtn').addEventListener('click', () => playNewspaperCover(true));
+
   document.querySelectorAll('[data-track]').forEach((b) => {
     b.addEventListener('click', () => setTrack(b.dataset.track));
   });
@@ -250,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('techModalClose').addEventListener('click', closeDetailsModal);
   $('techModal').addEventListener('click', (e) => { if (e.target === $('techModal')) closeDetailsModal(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeLightbox(); closeDetailsModal(); }
+    if (e.key === 'Escape') { closeLightbox(); closeDetailsModal(); turnNewspaperPage(); }
   });
 
   bindMediaTriggers(document);
@@ -258,4 +298,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const param = new URLSearchParams(location.search).get('version');
   setTrack(param || 'it');
+  playNewspaperCover(false);
 });

@@ -769,7 +769,8 @@ function renderReport() {
   }));
   $('#proofGrid').innerHTML = proofIds.slice(0, 6).map((id) => {
     const p = PROJECTS[id];
-    const external = p.link.startsWith('http');
+    if (!p) return '';
+    const external = Boolean(p.link && p.link.startsWith('http'));
     const link = p.link
       ? `<a class="hm-proof-link" href="${p.link}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${p.linkLabel}</a>`
       : '';
