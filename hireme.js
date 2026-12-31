@@ -1,67 +1,46 @@
 /* Le CV qui postule à votre place, logique de génération du dossier.
    Tout est calculé côté navigateur, aucune donnée n'est envoyée. */
 
-/* Les trois parcours proposés au recruteur. Chaque besoin et chaque compétence
-   porte la liste des parcours où il apparaît ; le parcours hybride montre tout. */
+/* Les deux parcours proposés au recruteur : Logistique ou Gestionnaire IT. */
 const TRACKS = [
   {
     id: 'logi',
-    label: 'Responsable logistique / encadrement',
-    hint: 'flux, équipe, Lean, process, qualité. 22 ans chez Stellantis.',
-    identity: 'Gilles Ruszczycki, team leader logistique, 22 ans de terrain industriel chez Stellantis',
-    role: 'responsable logistique',
-    cv: 'assets/cv/CV_Gilles_Ruszczycki_Responsable_Logistique_ATS.pdf',
-    cvLabel: 'CV team leader logistique en PDF',
+    label: 'Logistique & Administratif / Team Leader',
+    hint: 'flux, commandes, tracking, équipe, Lean, qualité ISO 9001 & HACCP. Stellantis (22 ans) + Rotyre (LU).',
+    identity: 'Gilles Ruszczycki, coordinateur logistique et team leader, 22 ans chez Stellantis et expérience flux B2B chez Rotyre (Luxembourg)',
+    role: 'coordinateur logistique / team leader',
+    cv: 'assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf',
+    cvLabel: 'CV Logistique & Administratif en PDF',
     defaultNeed: 'flux',
     analystNeedTitle: 'Process, données et lien avec l\'IT',
     analystSkillTitle: 'Données, méthode et outils',
-    emptyMatch: "Vous n'avez rien coché : mon socle est l'encadrement d'équipe, l'approvisionnement bord de ligne et le kitting, le Lean et la qualité ISO 9001, avec Excel et les outils de gestion de stock.",
+    emptyMatch: "Vous n'avez rien coché : mon socle est l'encadrement d'équipe, la gestion administrative des commandes et livraisons (tracking, fournisseurs), le Lean, la qualité ISO 9001 et HACCP.",
     bonusTitle: 'Le bonus que peu de logisticiens ont',
     bonus: [
-      { title: 'Issu de la production', text: "Rodage puis montage des moteurs avant la logistique : je connais les contraintes de la ligne que j'approvisionne, et les opérateurs le sentent." },
+      { title: 'Expérience B2B au Luxembourg (Rotyre)', text: "Gestion quotidienne des commandes, tracking transporteurs, suivi fournisseurs et flux ERP/CSV/FTP, avec coordination directe SAV, Comptabilité et IT." },
       { title: 'Lean et amélioration continue', text: 'Kaizen, Gemba, 5S, 5 pourquoi, Yamazumi : formé chez Stellantis et pratiqué en acteur terrain des chantiers. Je mesure avant, je change une chose à la fois, et je garde ce qui tient.' },
-      { title: 'Qualité et sûreté', text: "ISO 9001 en industrie et début de carrière au contrôle qualité sûreté de la centrale de Cattenom : je sais ce qu'une procédure non respectée peut coûter." },
-      { title: 'Des outils faits maison', text: "Titulaire d'un titre de développeur web, je crée moi-même les suivis Excel et les tableaux de bord qui fiabilisent un flux, sans attendre un projet informatique." }
+      { title: 'Qualité, sûreté et HACCP', text: "ISO 9001 en industrie, CAP/BEP Pâtissier (hygiène alimentaire, normes HACCP et chaîne du froid) et contrôle qualité sûreté à la centrale de Cattenom." },
+      { title: 'Des outils faits maison', text: "Titulaire d'un titre de développeur web (Bac+2), je maîtrise les ERP et je crée moi-même les suivis Excel et les tableaux de bord qui fiabilisent un flux." }
     ]
   },
   {
     id: 'dev',
-    label: 'Développeur web / analyste fonctionnel',
-    hint: 'React, Next.js, Node.js, SQL, spécifications, recette.',
-    identity: 'Gilles Ruszczycki, développeur web full stack et analyste fonctionnel',
-    role: 'développeur full stack',
-    cv: 'assets/cv/CV_Gilles_Ruszczycki_Developpeur_Web_Full_Stack_ATS.pdf',
-    cvLabel: 'CV développeur full stack en PDF',
+    label: 'Gestionnaire IT, Support & Digitalisation',
+    hint: 'support N1/N2, ERP, projets IT, automatisation n8n, web (React/Next.js/Laravel/SQL), RGPD.',
+    identity: 'Gilles Ruszczycki, gestionnaire IT, support applicatif et digitalisation (Bac+2 IT, Rotyre Luxembourg & Web RG Est)',
+    role: 'gestionnaire IT / support et digitalisation',
+    cv: 'assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf',
+    cvLabel: 'CV Gestionnaire IT en PDF',
     defaultNeed: 'renfort',
-    analystNeedTitle: 'Analyse fonctionnelle',
-    analystSkillTitle: 'Analyse fonctionnelle et outils projet',
-    emptyMatch: "Vous n'avez rien coché : mon socle technique est React, Next.js, Node.js, Express, SQL et Docker.",
-    bonusTitle: 'Le bonus que peu de juniors ont',
+    analystNeedTitle: 'Support IT, sécurité et analyse fonctionnelle',
+    analystSkillTitle: 'Support IT, sécurité et outils projet',
+    emptyMatch: "Vous n'avez rien coché : mon socle est le support applicatif N1/N2, l'évolution d'ERP et d'outils web (Laravel/Vue, React/Next.js, Node.js, SQL, Docker), l'automatisation (n8n) et la rigueur RGPD/procédures.",
+    bonusTitle: 'Le bonus que peu de profils IT ont',
     bonus: [
-      { title: '22 ans en industrie', text: "Team leader logistique chez Stellantis Trémery, jusqu'à 25 personnes encadrées, recrutement et intégration inclus. Je sais tenir un délai, rendre compte et travailler sous contrainte." },
-      { title: 'Le métier et la technique', text: 'Je recueille un besoin comme quelqu\'un qui a vécu le terrain, et je le spécifie comme quelqu\'un qui devra le développer. Les malentendus entre métier et IT se voient tôt.' },
-      { title: 'Lean et amélioration continue', text: "Analyse de causes, standardisation, mesure. Je ne livre pas seulement du code, je regarde ce qui fait perdre du temps à l'équipe." },
-      { title: 'Une entreprise à mon nom', text: 'Web RG Est : je gère de vrais clients, de vrais délais et de vraies mises en production. Autonomie prouvée, pas déclarée.' }
-    ]
-  },
-  {
-    id: 'hybrid',
-    label: 'Un profil hybride',
-    hint: 'logistique ou opérations avec une vraie dimension numérique : SQL, outils, automatisation.',
-    identity: 'Gilles Ruszczycki, team leader logistique et développeur web full stack',
-    role: 'profil hybride logistique et numérique',
-    cv: 'assets/cv/CV_Gilles_Ruszczycki_Profil_Complet.pdf',
-    cvLabel: 'CV profil complet en PDF',
-    defaultNeed: 'interface',
-    analystNeedTitle: 'Organisation, process et analyse',
-    analystSkillTitle: 'Données, méthode et outils projet',
-    emptyMatch: "Vous n'avez rien coché : mon socle terrain est l'encadrement d'équipe et l'organisation des flux, et mon socle technique est React, Next.js, Node.js, SQL et Docker.",
-    bonusTitle: 'Ce que ce double profil vous apporte',
-    bonus: [
-      { title: '22 ans en industrie', text: "Team leader logistique chez Stellantis Trémery, jusqu'à 25 personnes encadrées. Je sais tenir un délai, rendre compte et travailler sous contrainte." },
-      { title: 'Un titre de développeur web', text: 'Je lis une base, j\'écris une requête SQL, j\'automatise un reporting, je développe un outil interne si aucun logiciel ne fait le travail.' },
-      { title: 'Le métier et la technique', text: 'Je traduis une demande terrain en contrainte technique et une contrainte technique en conséquence terrain. Les malentendus entre métier et IT se voient tôt.' },
-      { title: 'Une entreprise à mon nom', text: 'Web RG Est : je gère de vrais clients, de vrais délais et de vraies mises en production. Autonomie prouvée, pas déclarée.' }
+      { title: 'Support et évolutions ERP en prod (Rotyre)', text: "Au Luxembourg, support quotidien SAV/Compta/Logistique, refonte Lean du module de tickets ERP (Laravel/Vue), monitoring de flux CSV/FTP et fiabilisation d'API." },
+      { title: '22 ans en industrie (Stellantis)', text: "Team leader logistique jusqu'à 25 personnes encadrées : sens du service, gestion des priorités, rédaction de procédures et collaboration directe avec la direction." },
+      { title: 'Le métier et la technique', text: 'Je recueille un besoin comme quelqu\'un qui a vécu le terrain, et je le spécifie comme quelqu\'un qui devra le mettre en place. Les malentendus entre métier et IT se voient tôt.' },
+      { title: 'Projets livrés de A à Z (Web RG Est)', text: 'Je gère de vrais clients, des délais, la sécurisation des accès, les sauvegardes et les mises en production. Autonomie prouvée, pas déclarée.' }
     ]
   }
 ];
@@ -351,6 +330,9 @@ const STACK = [
 
 /* Compétences d'analyse fonctionnelle : le pont entre le métier et la technique. */
 const ANALYST_SKILLS = [
+  { id: 'supportapp', label: 'Support applicatif et incidents (N1/N2)', level: 'ok' },
+  { id: 'parc', label: 'Gestion de parc informatique & Microsoft 365', level: 'partial' },
+  { id: 'rgpd', label: 'Conformité RGPD, sauvegardes et SSI', level: 'partial' },
   { id: 'recueil', label: 'Recueil du besoin métier', level: 'ok' },
   { id: 'specrec', label: 'Rédaction de spécifications', level: 'ok' },
   { id: 'userstory', label: 'User stories et critères d\'acceptation', level: 'ok' },
@@ -398,9 +380,6 @@ const FIELD_SKILLS = [
   { id: 'erp', label: 'Logiciel de gestion de stock (Hermès, Maestro)', level: 'ok' },
   { id: 'wms', label: 'WMS du marché', level: 'partial' },
   { id: 'sap', label: 'SAP', level: 'no' },
-  { id: 'supportapp', label: 'Support applicatif et incidents', level: 'ok', hybridOnly: true },
-  { id: 'parc', label: 'Gestion de parc informatique', level: 'partial', hybridOnly: true },
-  { id: 'rgpd', label: 'Conformité RGPD et SSI', level: 'partial', hybridOnly: true },
   { id: 'anglais', label: 'Anglais professionnel', level: 'partial' },
   { id: 'compta', label: 'Comptabilité et paie', level: 'no' }
 ];
@@ -415,13 +394,12 @@ function needTracks(need) {
 }
 
 function needInTrack(need, trackId) {
-  return trackId === 'hybrid' || needTracks(need).includes(trackId);
+  return needTracks(need).includes(trackId);
 }
 
 function skillInTrack(skill, trackId) {
-  if (trackId === 'hybrid') return true;
   if (STACK.includes(skill)) return trackId === 'dev';
-  if (FIELD_SKILLS.includes(skill)) return trackId === 'logi' && !skill.hybridOnly;
+  if (FIELD_SKILLS.includes(skill)) return trackId === 'logi';
   return trackId === 'dev';
 }
 
@@ -604,10 +582,10 @@ const CONTRACTS = [
 ];
 
 const TIMINGS = {
-  now: { label: 'le plus vite possible', line: 'Je suis disponible immédiatement, sans préavis à respecter.' },
-  month: { label: 'dans le mois', line: 'Disponible immédiatement, donc largement dans vos délais.' },
-  quarter: { label: 'dans le trimestre', line: "Disponible immédiatement : d'ici là je peux même prendre une première mission courte pour vous montrer ce que je vaux." },
-  unknown: { label: 'selon le profil', line: 'Disponible immédiatement, aucun préavis, aucune contrainte de date de mon côté.' }
+  now: { label: 'le plus vite possible', line: 'Je suis disponible à partir du 22 janvier.' },
+  month: { label: 'dans le mois', line: 'Disponible à partir du 22 janvier, donc parfaitement dans vos délais.' },
+  quarter: { label: 'dans le trimestre', line: 'Disponible à partir du 22 janvier, avec toute la souplesse nécessaire pour préparer la prise de poste.' },
+  unknown: { label: 'selon le profil', line: 'Disponible à partir du 22 janvier, sans autre contrainte de date de mon côté.' }
 };
 
 const state = { track: 'logi', company: '', sector: '', needs: [], stack: [], contract: 'cdi', timing: 'now', step: 1 };
@@ -869,11 +847,21 @@ function readUrl() {
   const params = new URLSearchParams(location.search);
   if (![...params.keys()].length) return false;
   const p = params.get('p');
-  if (findTrack(p)) state.track = p;
+  const parsedNeeds = (params.get('n') || '').split(',').filter((id) => NEEDS.some((n) => n.id === id));
+  const parsedStack = (params.get('t') || '').split(',').filter((id) => Boolean(findSkill(id)));
+  if (findTrack(p)) {
+    state.track = p;
+  } else {
+    const devCount = parsedNeeds.filter((id) => needInTrack(NEEDS.find((n) => n.id === id), 'dev')).length
+      + parsedStack.filter((id) => skillInTrack(findSkill(id), 'dev')).length;
+    const logiCount = parsedNeeds.filter((id) => needInTrack(NEEDS.find((n) => n.id === id), 'logi')).length
+      + parsedStack.filter((id) => skillInTrack(findSkill(id), 'logi')).length;
+    state.track = devCount > logiCount || (p === 'hybrid' && devCount >= logiCount && devCount > 0) ? 'dev' : 'logi';
+  }
   state.company = params.get('c') || '';
   state.sector = params.get('s') || '';
-  state.needs = (params.get('n') || '').split(',').filter((id) => NEEDS.some((n) => n.id === id));
-  state.stack = (params.get('t') || '').split(',').filter((id) => Boolean(findSkill(id)));
+  state.needs = parsedNeeds.filter((id) => needInTrack(NEEDS.find((n) => n.id === id), state.track));
+  state.stack = parsedStack.filter((id) => skillInTrack(findSkill(id), state.track));
   const k = params.get('k');
   if (CONTRACTS.some((c) => c.id === k)) state.contract = k;
   const d = params.get('d');
