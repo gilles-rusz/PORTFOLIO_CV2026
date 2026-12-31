@@ -394,7 +394,7 @@ function needTracks(need) {
 }
 
 function needInTrack(need, trackId) {
-  return trackId === 'hybrid' || needTracks(need).includes(trackId);
+  return needTracks(need).includes(trackId);
 }
 
 function skillInTrack(skill, trackId) {
@@ -847,11 +847,21 @@ function readUrl() {
   const params = new URLSearchParams(location.search);
   if (![...params.keys()].length) return false;
   const p = params.get('p');
-  if (findTrack(p)) state.track = p;
+  const parsedNeeds = (params.get('n') || '').split(',').filter((id) => NEEDS.some((n) => n.id === id));
+  const parsedStack = (params.get('t') || '').split(',').filter((id) => Boolean(findSkill(id)));
+  if (findTrack(p)) {
+    state.track = p;
+  } else {
+    const devCount = parsedNeeds.filter((id) => needInTrack(NEEDS.find((n) => n.id === id), 'dev')).length
+      + parsedStack.filter((id) => skillInTrack(findSkill(id), 'dev')).length;
+    const logiCount = parsedNeeds.filter((id) => needInTrack(NEEDS.find((n) => n.id === id), 'logi')).length
+      + parsedStack.filter((id) => skillInTrack(findSkill(id), 'logi')).length;
+    state.track = devCount > logiCount || (p === 'hybrid' && devCount >= logiCount && devCount > 0) ? 'dev' : 'logi';
+  }
   state.company = params.get('c') || '';
   state.sector = params.get('s') || '';
-  state.needs = (params.get('n') || '').split(',').filter((id) => NEEDS.some((n) => n.id === id));
-  state.stack = (params.get('t') || '').split(',').filter((id) => Boolean(findSkill(id)));
+  state.needs = parsedNeeds.filter((id) => needInTrack(NEEDS.find((n) => n.id === id), state.track));
+  state.stack = parsedStack.filter((id) => skillInTrack(findSkill(id), state.track));
   const k = params.get('k');
   if (CONTRACTS.some((c) => c.id === k)) state.contract = k;
   const d = params.get('d');
