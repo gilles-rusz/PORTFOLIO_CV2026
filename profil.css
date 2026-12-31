@@ -47,7 +47,7 @@ button { font: inherit; cursor: pointer; }
 }
 .sh-intro.is-done {
   opacity: 0;
-  transform: scale(1.06);
+  transform: scale(1.22);
   pointer-events: none;
 }
 .sh-intro-canvas {
@@ -70,12 +70,14 @@ button { font: inherit; cursor: pointer; }
   padding: 24px;
   max-width: 92vw;
   transform-style: preserve-3d;
-  transition: transform 1.25s cubic-bezier(0.7, 0, 0.2, 1), opacity 1.05s ease, filter 1.1s ease;
 }
-.sh-intro.is-sucking .sh-intro-stage {
-  transform: translateZ(-980px) scale(0.06);
+.sh-intro.is-sucking .sh-intro-hud,
+.sh-intro.is-sucking .sh-intro-bar,
+.sh-intro.is-sucking .sh-intro-sub {
   opacity: 0;
-  filter: blur(8px);
+  transform: scale(0.15) translateZ(-600px);
+  filter: blur(6px);
+  transition: transform .85s cubic-bezier(0.7, 0, 0.2, 1), opacity .65s ease, filter .7s ease;
 }
 .sh-intro-hud {
   display: inline-flex;
@@ -131,10 +133,16 @@ button { font: inherit; cursor: pointer; }
 .sh-ch-space { width: .32em; }
 .sh-intro.is-sucking .sh-ch {
   animation: none;
-  opacity: 1;
-  transform: scale(0.85);
-  letter-spacing: .16em;
-  transition: transform .9s ease-in, letter-spacing .9s ease-in;
+  opacity: 0;
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--spin, 180deg)) scale(0.03);
+  filter: blur(8px);
+  color: #a8ffff;
+  text-shadow: 0 0 26px var(--cyan), 0 0 44px var(--orange);
+  transition:
+    transform 1.05s cubic-bezier(0.68, -0.1, 0.25, 1) var(--pull-delay, 0s),
+    opacity .85s ease-in calc(var(--pull-delay, 0s) + 0.15s),
+    filter .9s ease-in var(--pull-delay, 0s),
+    color .4s ease;
 }
 
 .sh-intro-bar {
@@ -194,15 +202,18 @@ button { font: inherit; cursor: pointer; }
   to { width: 100%; }
 }
 
-/* Entree animee du portfolio apres le tunnel */
+/* Entree animee du portfolio : sort litteralement du fond du tunnel vers le visiteur */
 .sh-app-shell {
   opacity: 0;
-  transform: scale(0.975);
-  transition: opacity .6s var(--ease), transform .7s var(--ease);
+  transform: scale(0.24);
+  transform-origin: center 22vh;
+  filter: blur(10px);
+  transition: opacity .65s ease, transform .82s cubic-bezier(0.16, 1, 0.3, 1), filter .75s ease;
 }
 body.sh-entered .sh-app-shell {
   opacity: 1;
   transform: none;
+  filter: blur(0);
 }
 .sh-anim-item {
   opacity: 0;
