@@ -219,7 +219,7 @@ function toggleDrawer(open) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  selection = selection.filter((k) => VERSIONS[k]);
+  selection = [...new Set(selection.map((k) => (k === 'dev' ? 'it' : k)))].filter((k) => VERSIONS[k]);
   const params = new URLSearchParams(location.search);
   setVersion(params.get('version') || 'it');
   saveSelection();
