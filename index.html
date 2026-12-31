@@ -10,119 +10,43 @@
   <link rel="canonical" href="https://gilles-rusz.github.io/PORTFOLIO_CV2026/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="journal.css?v=1.1">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="journal.css?v=1.2">
+  <noscript><style>#paperCover{display:none!important}body.ed-cover-pending{overflow:auto!important}</style></noscript>
 </head>
 <body class="ed-cover-pending">
-  <!-- Une de journal animée (dessin éditorial Logistique × IT + page qui se tourne) -->
+  <!-- Une de grand quotidien animée + page qui se tourne en 3D -->
   <div class="ed-cover-wrap" id="paperCover" role="dialog" aria-modal="true" aria-label="Une du journal Portfolio et CV">
     <div class="ed-cover-sheet" id="paperSheet">
-      <div class="ed-cover-top">
-        <span>N° 2027 · ÉDITION SPÉCIALE</span>
-        <strong>LE JOURNAL DU TERRAIN &amp; DE L'IT</strong>
-        <span>MOSELLE &amp; LUXEMBOURG</span>
+      <div class="ed-paper-head">
+        <div class="ed-paper-meta">
+          <span>N° 2027 · ÉDITION SPÉCIALE</span>
+          <span>MOSELLE &amp; LUXEMBOURG · DISPO 22 JANVIER</span>
+        </div>
+        <div class="ed-paper-brand">Le Journal</div>
+        <div class="ed-paper-rubriques">
+          <span>Économie</span><i>|</i>
+          <span>Technologie</span><i>|</i>
+          <span>Innovation</span><i>|</i>
+          <span>Logistique</span><i>|</i>
+          <span>Développement Web</span>
+        </div>
       </div>
-      <div class="ed-cover-rule"></div>
 
-      <div class="ed-cover-headline">
-        <p class="ed-kicker">GILLES RUSZCZYCKI · DISPONIBLE DÈS LE 22 JANVIER</p>
-        <h1 class="ed-cover-title">Portfolio <em>&amp;</em> CV</h1>
-        <p class="ed-cover-deck">De l'entrepôt logistique au code en production : deux métiers réunis sur une même page.</p>
+      <div class="ed-paper-hero">
+        <h1 class="ed-paper-title">
+          Logistique &amp; Web :
+          <span>une alliance d'avenir</span>
+        </h1>
+        <p class="ed-paper-deck">Quand la logistique rencontre le développement web et le support IT, de nouvelles opportunités se dessinent.</p>
       </div>
 
-      <!-- Dessin éditorial animé Logistique -> Flux -> IT & Dev -->
-      <div class="ed-cartoon" aria-hidden="true">
-        <svg viewBox="0 0 860 270" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Sol / ligne de base gravure -->
-          <line x1="26" y1="234" x2="834" y2="234" stroke="#111111" stroke-width="2" />
-          <line x1="26" y1="239" x2="834" y2="239" stroke="#111111" stroke-width="0.8" stroke-dasharray="6 6" opacity="0.45" />
-
-          <!-- GAUCHE : Entrepôt & Convoyeur Logistique -->
-          <g class="c-log">
-            <!-- Rack / rayonnage entrepôt -->
-            <rect x="40" y="64" width="110" height="170" stroke="#111111" stroke-width="2" fill="#ede9e0" />
-            <line x1="40" y1="114" x2="150" y2="114" stroke="#111111" stroke-width="1.8" />
-            <line x1="40" y1="164" x2="150" y2="164" stroke="#111111" stroke-width="1.8" />
-            <!-- Palettes / cartons sur rack -->
-            <rect x="52" y="82" width="36" height="30" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1.6" />
-            <rect x="96" y="88" width="42" height="24" rx="2" fill="#e63b19" stroke="#111111" stroke-width="1.6" />
-            <rect x="54" y="132" width="44" height="30" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1.6" />
-            <rect x="106" y="138" width="32" height="24" rx="2" fill="#ffffff" stroke="#111111" stroke-width="1.6" />
-            <text x="95" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="#111111">LOGISTIQUE · LEAN</text>
-
-            <!-- Tapis convoyeur -->
-            <rect x="150" y="196" width="210" height="20" rx="10" fill="#ffffff" stroke="#111111" stroke-width="2" />
-            <circle class="c-wheel" cx="166" cy="206" r="6" stroke="#111111" stroke-width="1.8" />
-            <circle class="c-wheel" cx="210" cy="206" r="6" stroke="#111111" stroke-width="1.8" />
-            <circle class="c-wheel" cx="255" cy="206" r="6" stroke="#111111" stroke-width="1.8" />
-            <circle class="c-wheel" cx="300" cy="206" r="6" stroke="#111111" stroke-width="1.8" />
-            <circle class="c-wheel" cx="344" cy="206" r="6" stroke="#111111" stroke-width="1.8" />
-
-            <!-- Colis Kanban animés qui roulent vers le centre -->
-            <g class="c-box c-box-1">
-              <rect x="158" y="156" width="42" height="38" rx="3" fill="#ffffff" stroke="#111111" stroke-width="2" />
-              <line x1="158" y1="168" x2="200" y2="168" stroke="#111111" stroke-width="1.4" />
-              <text x="179" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="800" fill="#e63b19">FLUX</text>
-            </g>
-            <g class="c-box c-box-2">
-              <rect x="158" y="160" width="38" height="34" rx="3" fill="#e63b19" stroke="#111111" stroke-width="2" />
-              <text x="177" y="181" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" fill="#ffffff">ERP</text>
-            </g>
-          </g>
-
-          <!-- CENTRE : Passerelle / Engrenage Terrain x Data -->
-          <g class="c-bridge">
-            <!-- Flux pointillé animé -->
-            <path class="c-stream" d="M362 178 C405 178, 410 132, 456 132 C500 132, 505 152, 548 152" stroke="#e63b19" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" />
-            <!-- Engrenage central rotatif -->
-            <g class="c-gear" transform="translate(454 132)">
-              <circle cx="0" cy="0" r="28" fill="#f6f4ef" stroke="#111111" stroke-width="2.2" />
-              <circle cx="0" cy="0" r="11" fill="#e63b19" stroke="#111111" stroke-width="2" />
-              <line x1="0" y1="-34" x2="0" y2="-24" stroke="#111111" stroke-width="4" stroke-linecap="round" />
-              <line x1="0" y1="24" x2="0" y2="34" stroke="#111111" stroke-width="4" stroke-linecap="round" />
-              <line x1="-34" y1="0" x2="-24" y2="0" stroke="#111111" stroke-width="4" stroke-linecap="round" />
-              <line x1="24" y1="0" x2="34" y2="0" stroke="#111111" stroke-width="4" stroke-linecap="round" />
-              <line x1="-24" y1="-24" x2="-17" y2="-17" stroke="#111111" stroke-width="4" stroke-linecap="round" />
-              <line x1="17" y1="17" x2="24" y2="24" stroke="#111111" stroke-width="4" stroke-linecap="round" />
-              <line x1="-24" y1="24" x2="-17" y2="17" stroke="#111111" stroke-width="4" stroke-linecap="round" />
-              <line x1="17" y1="-17" x2="24" y2="-24" stroke="#111111" stroke-width="4" stroke-linecap="round" />
-            </g>
-            <text x="454" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.4" fill="#59564f">DIGITALISATION</text>
-          </g>
-
-          <!-- DROITE : Poste Informatique, Code & KPI -->
-          <g class="c-it">
-            <text x="688" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="#111111">INFORMATIQUE · DEV</text>
-            <!-- Écran principal -->
-            <rect x="556" y="68" width="264" height="142" rx="10" fill="#111111" stroke="#111111" stroke-width="2.5" />
-            <rect x="566" y="78" width="244" height="114" rx="5" fill="#1a1a1a" />
-            <!-- Barre fenêtre -->
-            <circle cx="578" cy="88" r="3" fill="#e63b19" />
-            <circle cx="589" cy="88" r="3" fill="#f6f4ef" opacity="0.5" />
-            <circle cx="600" cy="88" r="3" fill="#4ade80" />
-            <!-- Lignes de code qui s'écrivent -->
-            <text x="578" y="112" font-family="monospace" font-size="11.5" font-weight="700" fill="#f6f4ef">&lt;/&gt; ERP · API · n8n</text>
-            <rect class="c-code c-code-1" x="578" y="124" width="112" height="6" rx="3" fill="#e63b19" />
-            <rect class="c-code c-code-2" x="578" y="138" width="146" height="6" rx="3" fill="#f6f4ef" opacity="0.8" />
-            <rect class="c-code c-code-3" x="578" y="152" width="92" height="6" rx="3" fill="#4ade80" />
-            <rect class="c-code c-code-4" x="578" y="166" width="130" height="6" rx="3" fill="#f6f4ef" opacity="0.55" />
-            <!-- Mini graphique KPI qui monte -->
-            <rect class="c-bar c-bar-1" x="742" y="156" width="12" height="24" rx="2" fill="#f6f4ef" opacity="0.7" />
-            <rect class="c-bar c-bar-2" x="760" y="140" width="12" height="40" rx="2" fill="#e63b19" />
-            <rect class="c-bar c-bar-3" x="778" y="122" width="12" height="58" rx="2" fill="#4ade80" />
-            <!-- Pied d'écran -->
-            <path d="M668 210 L708 210 L718 234 L658 234 Z" fill="#ede9e0" stroke="#111111" stroke-width="2" />
-            <!-- Tampon éditorial PRÊT -->
-            <g class="c-stamp" transform="translate(766 94) rotate(-8)">
-              <rect x="-34" y="-12" width="68" height="22" rx="4" fill="#f6f4ef" stroke="#e63b19" stroke-width="2" />
-              <text x="0" y="3" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="900" fill="#e63b19">EN PROD</text>
-            </g>
-          </g>
-        </svg>
-      </div>
+      <figure class="ed-paper-visual">
+        <img src="assets/img/une-alliance.gif" alt="Illustration animée reliant la logistique au développement web">
+      </figure>
 
       <div class="ed-cover-foot">
-        <span>22 ANS STELLANTIS · EXPÉRIENCE ROTYRE LU · WEB RG EST</span>
+        <span>GILLES RUSZCZYCKI · PORTFOLIO &amp; CV · 22 ANS STELLANTIS · ROTYRE LU · WEB RG EST</span>
         <button type="button" class="ed-turn-btn" id="turnPageBtn">Tourner la page →</button>
       </div>
       <div class="ed-cover-curl" aria-hidden="true"></div>
@@ -138,9 +62,12 @@
         <a href="#applications">Applications</a>
         <a href="#questions">Questions</a>
         <a href="hireme.html">CV Interactif</a>
-        <button type="button" class="ed-nav-replay" id="replayCoverBtn">✦ Revoir la Une</button>
       </nav>
-      <div class="ed-status"><span aria-hidden="true"></span> Disponible dès le 22 janvier</div>
+      <div class="ed-mast-actions">
+        <a class="ed-mast-cv" href="#mes-cv">Mes CV (PDF)</a>
+        <button type="button" class="ed-nav-replay" id="replayCoverBtn" title="Revoir la Une du journal">✦ Une</button>
+        <div class="ed-status"><span aria-hidden="true"></span> Dispo 22 jan.</div>
+      </div>
     </header>
 
     <main>
@@ -166,14 +93,20 @@
               <p class="ed-lead" id="heroLead"></p>
               <p class="ed-sub" id="heroSub"></p>
             </div>
-            <div class="ed-ctas">
-              <a class="ed-btn ed-btn-primary" id="primaryCvBtn" href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer">
-                <span id="primaryCvLabel">Télécharger le CV Gestionnaire IT (PDF)</span> →
-              </a>
-              <a class="ed-btn ed-btn-outline" id="secondaryCvBtn" href="assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf" target="_blank" rel="noopener noreferrer">
-                <span id="secondaryCvLabel">CV Logistique (PDF)</span>
-              </a>
-              <a class="ed-btn ed-btn-outline" href="hireme.html">CV Interactif</a>
+            <div class="ed-cv-box" id="mes-cv">
+              <div class="ed-cv-box-head">
+                <span class="ed-cv-badge">CV</span>
+                <strong>Télécharger mon CV (PDF ATS)</strong>
+              </div>
+              <div class="ed-ctas">
+                <a class="ed-btn ed-btn-primary" id="cvItBtn" href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer">
+                  CV Gestionnaire IT (PDF) →
+                </a>
+                <a class="ed-btn ed-btn-outline" id="cvLogBtn" href="assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf" target="_blank" rel="noopener noreferrer">
+                  CV Logistique (PDF) →
+                </a>
+                <a class="ed-btn ed-btn-outline" href="hireme.html">CV Interactif</a>
+              </div>
             </div>
           </div>
 
@@ -362,6 +295,6 @@
     </div>
   </div>
 
-  <script src="journal.js?v=1.1"></script>
+  <script src="journal.js?v=1.2"></script>
 </body>
 </html>
