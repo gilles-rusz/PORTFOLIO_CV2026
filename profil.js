@@ -53,9 +53,9 @@ const PROJECTS = [
   { v: WEB, id: 'webrgest', cat: 'client', title: 'Web RG Est', img: 'assets/img/webrgest-cover.png', text: "Mon activité de création web et solutions digitales : site vitrine, SEO, blog.", tags: ['Next.js', 'Tailwind', 'SEO'], url: 'https://webrgest.fr', label: 'Voir le site' },
   { v: WEB, id: 'burovia', cat: 'client', title: 'Burovia', img: 'assets/img/burovia-cover.png', text: "E-commerce d'accessoires de télétravail : catalogue, panier, paiement Stripe.", tags: ['React', 'Node.js', 'Stripe'], url: 'https://burovia.eu', label: 'Voir le site' },
   { v: WEB, id: 'auction', cat: 'pro', title: 'Auction Showcase (stage CK)', img: 'assets/img/auction-cover.png', text: "Enchères internes en temps réel avec authentification Azure.", tags: ['Node.js', 'WebSocket', 'MySQL'], url: 'https://www.youtube.com/watch?v=fjJrTaBJ95k', label: 'Démo vidéo' },
-  { v: WEB, id: 'greenbin', cat: 'formation', title: 'GreenBin', img: 'assets/img/greenbin-dashboard.png', text: "Dashboard de gestion des déchets avec rôles et utilisateurs.", tags: ['React', 'Express', 'Docker'], url: 'index.html#projets', label: 'Détails' },
-  { v: WEB, id: 'artisan', cat: 'formation', title: 'Trouve Ton Artisan', img: 'assets/img/artisan-home-desktop.png', text: "Recherche d'artisans responsive, fiches détaillées et contact.", tags: ['React', 'Sequelize', 'MySQL'], url: 'index.html#projets', label: 'Détails' },
-  { v: WEB, id: 'russell', cat: 'formation', title: 'Port de plaisance Russell', img: 'assets/img/russell-cover-v71.jpg', text: "API REST de gestion portuaire avec JWT et CRUD complet.", tags: ['Node.js', 'MongoDB', 'JWT'], url: 'index.html#projets', label: 'Détails' }
+  { v: WEB, id: 'greenbin', cat: 'formation', title: 'GreenBin', img: 'assets/img/greenbin-dashboard.png', text: "Dashboard de gestion des déchets avec rôles et utilisateurs.", tags: ['React', 'Express', 'Docker'], url: 'portfolio-classique.html#projets', label: 'Détails' },
+  { v: WEB, id: 'artisan', cat: 'formation', title: 'Trouve Ton Artisan', img: 'assets/img/artisan-home-desktop.png', text: "Recherche d'artisans responsive, fiches détaillées et contact.", tags: ['React', 'Sequelize', 'MySQL'], url: 'portfolio-classique.html#projets', label: 'Détails' },
+  { v: WEB, id: 'russell', cat: 'formation', title: 'Port de plaisance Russell', img: 'assets/img/russell-cover-v71.jpg', text: "API REST de gestion portuaire avec JWT et CRUD complet.", tags: ['Node.js', 'MongoDB', 'JWT'], url: 'portfolio-classique.html#projets', label: 'Détails' }
 ];
 
 const FILTERS = [['all', 'Tous'], ['lean', 'Chantiers Lean'], ['outil', 'Outil terrain'], ['client', 'En ligne'], ['pro', 'Stage'], ['formation', 'Formation']];
@@ -101,6 +101,12 @@ function setVersion(key) {
   renderThumbs();
   showStage('box');
   renderCards();
+  const infoCol = $('infoCol');
+  if (infoCol) {
+    infoCol.classList.remove('is-switching');
+    void infoCol.offsetWidth;
+    infoCol.classList.add('is-switching');
+  }
   const url = new URL(location.href);
   url.searchParams.set('version', key);
   history.replaceState(null, '', url);
@@ -248,4 +254,19 @@ document.addEventListener('DOMContentLoaded', () => {
   $('year').textContent = new Date().getFullYear();
   openFromHash();
   addEventListener('hashchange', openFromHash);
+
+  const reveals = document.querySelectorAll('.sh-reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
 });
