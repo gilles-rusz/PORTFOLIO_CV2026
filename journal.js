@@ -101,10 +101,11 @@ function setTrack(key) {
   $('heroTitle').innerHTML = t.titleHtml;
   $('heroLead').textContent = t.lead;
   $('heroSub').textContent = t.sub;
-  $('primaryCvBtn').href = t.primaryCv;
-  $('primaryCvLabel').textContent = t.primaryCvLabel;
-  $('secondaryCvBtn').href = t.secondaryCv;
-  $('secondaryCvLabel').textContent = t.secondaryCvLabel;
+  if ($('cvItBtn') && $('cvLogBtn')) {
+    const isIt = key === 'it';
+    $('cvItBtn').className = `ed-btn ${isIt ? 'ed-btn-primary' : 'ed-btn-outline'}`;
+    $('cvLogBtn').className = `ed-btn ${isIt ? 'ed-btn-outline' : 'ed-btn-primary'}`;
+  }
   $('trackBadge').textContent = t.badge;
 
   $('pillars').innerHTML = t.pillars.map(([num, title, desc]) => `
@@ -236,7 +237,7 @@ function initReveals() {
   els.forEach((el) => io.observe(el));
 }
 
-const COVER_STORAGE_KEY = 'edJournalCoverSeen2027';
+const COVER_STORAGE_KEY = 'edJournalCoverSeen2027v2';
 let coverAutoTimer = null;
 
 function turnNewspaperPage() {
@@ -270,7 +271,7 @@ function playNewspaperCover(force = false) {
   cover.classList.remove('is-done', 'is-turning');
   document.body.classList.add('ed-cover-pending');
   if (coverAutoTimer) clearTimeout(coverAutoTimer);
-  coverAutoTimer = setTimeout(turnNewspaperPage, 3900);
+  coverAutoTimer = setTimeout(turnNewspaperPage, 4400);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
