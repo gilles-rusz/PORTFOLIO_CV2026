@@ -4,632 +4,255 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gilles Ruszczycki | Développeur Full Stack & Créateur Web RG Est</title>
-  <meta name="description"
-    content="Portfolio de Gilles Ruszczycki, développeur full stack et fondateur de Web RG Est : création de sites web, applications et solutions digitales." />
-  <meta property="og:title" content="Gilles Ruszczycki | Développeur Full Stack & Créateur Web RG Est">
-  <meta property="og:description"
-    content="Développeur full stack et fondateur de Web RG Est : création web, applications et solutions digitales dans l'Est de la France." />
-  <meta property="og:image" content="https://gilles-rusz.github.io/PORTFOLIO_CV2026/assets/img/preview_v7.jpg">
+  <title>Portfolio &amp; CV | Gilles Ruszczycki — Gestionnaire IT &amp; Logistique</title>
+  <meta name="description" content="Portfolio et CV interactif de Gilles Ruszczycki au format fiche produit : Gestionnaire IT, Support et Digitalisation ou Coordinateur Logistique et Administratif. Disponible dès le 22 janvier." />
+  <meta property="og:title" content="Gilles Ruszczycki : Portfolio &amp; CV — Gestionnaire IT &amp; Logistique">
+  <meta property="og:description" content="Disponible dès le 22 janvier. Choisissez la version Gestionnaire IT ou Logistique et téléchargez le CV ATS.">
+  <meta property="og:image" content="https://gilles-rusz.github.io/PORTFOLIO_CV2026/assets/img/fiche-produit.jpg">
   <meta property="og:url" content="https://gilles-rusz.github.io/PORTFOLIO_CV2026/">
   <meta property="og:type" content="website">
   <meta name="author" content="Gilles Ruszczycki">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0b0f17">
+  <meta name="theme-color" content="#050a14">
   <link rel="canonical" href="https://gilles-rusz.github.io/PORTFOLIO_CV2026/">
-
-  <link rel="stylesheet" href="style.css?v=8.2">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Gilles Ruszczycki",
-  "url": "https://gilles-rusz.github.io/PORTFOLIO_CV2026/",
-  "image": "https://gilles-rusz.github.io/PORTFOLIO_CV2026/assets/img/portrait.webp",
-  "jobTitle": "Développeur Full Stack & Fondateur de Web RG Est",
-  "description": "Développeur full stack et fondateur de Web RG Est : création de sites web, applications et solutions digitales.",
-  "sameAs": [
-    "https://www.linkedin.com/in/gilles-ruszczycki/",
-    "https://webrgest.fr"
-  ]
-}
-</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profil.css?v=3.0">
 </head>
 
-<body>
-  <div class="bg-blobs" aria-hidden="true"></div>
-
-  <header class="header">
-    <nav class="nav container" id="top">
-      <a class="logo" href="#top" aria-label="Retour en haut">GR</a>
-
-      <div class="nav-links" id="navLinks">
-        <a href="#apropos">À propos</a>
-        <a href="#valeur">Valeur ajoutée</a>
-        <a href="#competences">Compétences</a>
-        <a href="#projets">Projets</a>
-        <a href="#parcours">Parcours</a>
-        <a href="#contact">Contact</a>
-        <a href="profil.html">Fiche profil</a>
-        <a class="nav-cta" href="hireme.html">Recruteurs</a>
+<body class="sh-intro-pending">
+  <!-- Intro cinématique Matrix Logistique × IT + Tunnel 3D -->
+  <div class="sh-intro" id="shIntro" role="dialog" aria-modal="true" aria-label="Introduction du portfolio">
+    <canvas class="sh-intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+    <div class="sh-intro-vignette" aria-hidden="true"></div>
+    <div class="sh-intro-stage" id="introStage">
+      <div class="sh-intro-hud">
+        <span class="sh-intro-pill sh-intro-pill-log">LOGISTIQUE &amp; LEAN</span>
+        <span class="sh-intro-x">×</span>
+        <span class="sh-intro-pill sh-intro-pill-it">GESTIONNAIRE IT &amp; DEV</span>
       </div>
+      <h1 class="sh-intro-title" id="introTitle" aria-label="Portfolio et CV">Portfolio et CV</h1>
+      <div class="sh-intro-bar" aria-hidden="true"><span></span></div>
+      <p class="sh-intro-sub">Gilles Ruszczycki · Moselle &amp; Luxembourg · Disponible dès le 22 janvier</p>
+    </div>
+    <button class="sh-intro-skip" id="introSkip" type="button">Passer l'intro →</button>
+  </div>
 
-      <div class="nav-actions">
-        <button class="theme-btn" id="themeBtn" aria-label="Changer le thème" title="Changer le thème">🌙</button>
-        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <div class="sh-app-shell" id="appShell">
+    <header class="sh-top">
+      <a class="sh-logo" href="index.html" aria-label="Accueil du portfolio">ruszczycki<span>.profil</span></a>
+      <form class="sh-search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Rechercher un projet, une compétence (ERP, Lean, React, n8n...)" aria-label="Rechercher un projet ou une compétence">
+        <button type="submit" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <div class="sh-account">
+        <a href="hireme.html"><small>Bonjour, recruteur</small><strong>CV interactif</strong></a>
+        <a href="#onglets" data-tab-link="projets"><small>Retours</small><strong>et projets</strong></a>
+        <button class="sh-cart" id="cartBtn" type="button" aria-label="Voir ma sélection">
+          <span class="sh-cart-count" id="cartCount">0</span>
+          <svg viewBox="0 0 32 28" width="34" height="30" aria-hidden="true"><path d="M2 3h5l3.5 15h15L29 8H9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="24" r="2.2" fill="currentColor"/><circle cx="24" cy="24" r="2.2" fill="currentColor"/></svg>
+          <strong>Sélection</strong>
+        </button>
       </div>
+    </header>
+
+    <nav class="sh-nav" aria-label="Navigation">
+      <a href="#produit">Fiche profil</a>
+      <a href="hireme.html">CV interactif</a>
+      <a href="#onglets" data-tab-link="projets">Projets réalisés</a>
+      <a href="#applications">Applications</a>
+      <a href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Web RG Est</a>
+      <a href="https://www.linkedin.com/in/gilles-ruszczycki/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button class="sh-nav-replay" id="replayIntroBtn" type="button" title="Rejouer l'animation d'entrée">✦ Rejouer l'intro</button>
     </nav>
-  </header>
 
-  <main>
-    <section class="hero container">
-      <div class="hero-left">
-        <p class="kicker">Portfolio · Développeur Full Stack · Fondateur <a href="https://webrgest.fr" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none">Web RG Est</a></p>
-        <h1 class="gradient-name">Gilles Ruszczycki</h1>
-        <p class="subtitle">
-          <span class="typed" data-typed="Développeur Full Stack • Fondateur Web RG Est • Création web & solutions digitales"></span>
-        </p>
+    <div class="sh-v2" id="v2Banner">
+      <strong class="sh-v2-tag">À jour 2027</strong>
+      <a href="?version=it">Profil Gestionnaire IT &amp; Support</a>
+      <a href="?version=logistique#onglets">Profil Logistique &amp; Lean</a>
+      <a href="hireme.html">Générer un dossier adapté à votre poste</a>
+    </div>
 
-        <p class="lead">
-          Développeur full stack avec 22 ans d'expérience terrain, j'ai fondé <strong>Web RG Est</strong> pour accompagner
-          les entreprises dans leur présence en ligne : sites vitrines, applications web, e-commerce et solutions digitales sur mesure.
-        </p>
+    <main class="sh-main">
+      <p class="sh-crumbs"><a href="index.html">Portfolio &amp; CV</a> › <a href="hireme.html">Profils experts</a> › <span id="crumbVersion">Gestionnaire IT &amp; Support</span></p>
 
-        <div class="hero-actions">
-          <a class="btn" href="hireme.html">Le CV qui postule à votre place</a>
-          <a class="btn btn-ghost" href="#projets">Voir mes projets</a>
-          <a class="btn btn-ghost" href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer">CV Gestionnaire IT</a>
-          <a class="btn btn-ghost" href="assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf" target="_blank" rel="noopener noreferrer">CV Logistique</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/gilles-ruszczycki/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <section class="sh-product sh-stagger" id="produit">
+        <div class="sh-gallery sh-anim-item">
+          <ul class="sh-thumbs" id="thumbs" aria-label="Galerie"></ul>
+          <figure class="sh-stage" id="stage">
+            <div class="sh-box" id="boxView">
+              <span class="sh-badge sh-badge-top">Top<br>Profil</span>
+              <span class="sh-badge sh-badge-unique">★<br>Exemplaire<br>unique</span>
+              <div class="sh-box-front">
+                <img src="assets/img/portrait.webp" alt="Portrait de Gilles Ruszczycki" width="1024" height="1024">
+                <div class="sh-box-label">
+                  <strong id="boxTitle">Gestionnaire IT</strong>
+                  <span id="boxSub">Support <em>×</em> Digitalisation</span>
+                </div>
+              </div>
+              <div class="sh-box-side" aria-hidden="true"></div>
+            </div>
+            <div class="sh-shot" id="shotView" hidden>
+              <button class="sh-shot-img" id="shotZoom" type="button" aria-label="Agrandir la capture"><img id="shotImg" src="" alt=""></button>
+              <figcaption>
+                <strong id="shotTitle"></strong>
+                <span id="shotText"></span>
+                <span class="sh-shot-links" id="shotLinks"></span>
+              </figcaption>
+            </div>
+            <p class="sh-zoom-hint" id="zoomHint">Cliquez sur une vignette pour explorer mes projets</p>
+          </figure>
         </div>
 
-        <div class="hero-proof-grid" aria-label="Points forts">
-          <article class="proof-card">
-            <strong>Web RG Est</strong>
-            <span>activité indépendante de création web et solutions digitales</span>
-          </article>
-          <article class="proof-card">
-            <strong>Full stack</strong>
-            <span>sites vitrines, applications web, e-commerce et API REST</span>
-          </article>
-          <article class="proof-card">
-            <strong>22 ans</strong>
-            <span>d'expérience terrain, management et amélioration continue</span>
-          </article>
-        </div>
+        <div class="sh-info sh-anim-item" id="infoCol">
+          <h1 id="pTitle">Gestionnaire IT, Support Applicatif &amp; Digitalisation</h1>
+          <p class="sh-brand">Marque : <a href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Web RG Est</a> · Moselle &amp; Luxembourg</p>
+          <p class="sh-rating"><span class="sh-stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> <span>(22+ ans d'expérience terrain)</span></p>
+          <hr>
+          <p class="sh-price" id="pPrice">CDI / Disponible dès le 22 janvier</p>
+          <p class="sh-delivery">Zone : <strong>Grand Est, Luxembourg</strong> (frontalier à 20 min), sur site ou hybride. Permis B, véhicule.</p>
 
-        <div class="chips" aria-label="Technologies principales">
-          <span class="chip">Next.js</span>
-          <span class="chip">React</span>
-          <span class="chip">Node.js</span>
-          <span class="chip">Express</span>
-          <span class="chip">Tailwind CSS</span>
-          <span class="chip">MySQL</span>
-          <span class="chip">PostgreSQL</span>
-          <span class="chip">MongoDB</span>
-          <span class="chip">Docker</span>
-
-        </div>
-      </div>
-
-      <aside class="hero-right card">
-        <div class="avatar-wrap">
-          <img class="avatar-photo" src="./assets/img/portrait.webp" alt="Portrait de Gilles Ruszczycki" width="900" height="900" />
-        </div>
-        <div class="card-body">
-          <h2 class="card-title">Infos rapides</h2>
-          <ul class="list info-list">
-            <li>📍 Maizières-lès-Metz</li>
-            <li>📞 <a href="tel:+33637679995">06 37 67 99 95</a></li>
-            <li>✉️ <a href="mailto:gilles.dev57@outlook.fr">gilles.dev57@outlook.fr</a></li>
-            <li>💼 <a href="https://www.linkedin.com/in/gilles-ruszczycki/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-
-            <li>🌐 <a href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Web RG Est</a></li>
-          </ul>
-
-          <div class="links">
-            <a href="#contact">Disponible dès le 22 janvier</a>
+          <div class="sh-variants" role="radiogroup" aria-label="Choisir la version du profil">
+            <p class="sh-variants-label">Version : <strong id="variantName">Gestionnaire IT</strong></p>
+            <div class="sh-variant-list" id="variants"></div>
           </div>
 
-          <p class="hint">
-            Fondateur de Web RG Est, je crée des sites web et des solutions digitales pour les entreprises
-            qui veulent se démarquer en ligne.
-          </p>
-        </div>
-      </aside>
-    </section>
-
-    <section id="apropos" class="section container reveal">
-      <h2>À propos</h2>
-      <p class="section-text section-lead">
-        Mon parcours m'a appris à comprendre le terrain, structurer les priorités et résoudre des problèmes dans des environnements exigeants.
-        Aujourd'hui, à travers <strong>Web RG Est</strong>, j'accompagne les entreprises dans la création de leur présence en ligne
-        avec des sites web, applications et solutions digitales pensées pour le concret.
-      </p>
-
-      <div class="grid-3 about-grid">
-        <div class="card pad">
-          <h3>Mon profil</h3>
-          <p class="section-text section-text-tight">
-            Un profil de reconversion crédible, avec une vraie maturité opérationnelle et une progression technique ciblée full stack.
-          </p>
+          <h2 class="sh-h2">Caractéristiques principales</h2>
+          <ul class="sh-features" id="pFeatures"></ul>
         </div>
 
-        <div class="card pad">
-          <h3>Ce que j'apporte</h3>
-          <ul class="list">
-            <li>Vision terrain et sens du concret</li>
-            <li>Rigueur, autonomie et persévérance</li>
-            <li>Culture Lean et amélioration continue</li>
-            <li>Communication claire et esprit d'équipe</li>
+        <aside class="sh-buy sh-anim-item" aria-label="Actions">
+          <p class="sh-buy-price" id="buyPrice">CDI / Mission</p>
+          <p class="sh-stock"><span class="sh-pulse-dot" aria-hidden="true"></span> Disponible à partir du 22 janvier</p>
+          <a class="sh-btn sh-btn-orange" id="cvBtn" href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer">Télécharger le CV ATS</a>
+          <a class="sh-btn sh-btn-yellow" href="mailto:gilles.dev57@outlook.fr?subject=Votre%20profil%20m'int%C3%A9resse">Contacter Gilles</a>
+          <a class="sh-btn sh-btn-line" href="hireme.html">CV interactif pour votre entreprise</a>
+          <a class="sh-btn sh-btn-line" href="#onglets" data-tab-link="projets">Voir mes projets</a>
+          <a class="sh-btn sh-btn-line" href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Découvrir Web RG Est</a>
+          <button class="sh-btn sh-btn-ghost" id="addBtn" type="button">♡ Ajouter à ma sélection</button>
+          <ul class="sh-buy-meta">
+            <li><span>Expédié par</span> Gilles Ruszczycki</li>
+            <li><span>Vendu par</span> Web RG Est</li>
+            <li><span>Retours</span> entretien sans engagement</li>
           </ul>
+        </aside>
+      </section>
+
+      <section class="sh-trust sh-reveal" aria-label="Points forts">
+        <div><span class="sh-ic">🛡️</span><p><strong>Expertise éprouvée</strong>22 ans d'industrie, dont 13 ans de management</p></div>
+        <div><span class="sh-ic">🚀</span><p><strong>Disponible dès le 22 janvier</strong>Prêt à intégrer votre équipe</p></div>
+        <div><span class="sh-ic">🤝</span><p><strong>Accompagnement sur mesure</strong>Une approche pragmatique et orientée résultats</p></div>
+        <div><span class="sh-ic">📍</span><p><strong>Zone d'intervention</strong>Grand Est, Luxembourg, télétravail</p></div>
+      </section>
+
+      <section class="sh-tabs sh-reveal" id="onglets">
+        <div class="sh-tablist" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="description">Description</button>
+          <button role="tab" aria-selected="false" data-tab="projets">Projets réalisés <span class="sh-count" id="projCount"></span></button>
+          <button role="tab" aria-selected="false" data-tab="faq">Questions et réponses</button>
         </div>
 
-        <div class="card pad">
-          <h3>Web RG Est</h3>
-          <ul class="list">
-            <li>Création de sites vitrines et e-commerce</li>
-            <li>Applications web sur mesure</li>
-            <li>SEO, maintenance et accompagnement digital</li>
-            <li>Solutions adaptées aux TPE/PME de l'Est</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+        <div class="sh-panel" data-panel="description" id="pDescription"></div>
 
-    <section id="valeur" class="section container reveal">
-      <h2>Ce que je peux déjà livrer</h2>
-      <p class="section-text section-lead">
-        Au-delà des technologies, voici ce que je livre concrètement via Web RG Est et mes projets personnels.
-      </p>
-      <div class="value-grid">
-        <article class="card pad value-card">
-          <h3>Dashboards & back-offices</h3>
-          <p class="section-text section-text-tight">Interfaces d'administration claires pour gérer des données, des utilisateurs et des workflows métier.</p>
-          <ul class="list">
-            <li>CRUD complet</li>
-            <li>Formulaires de création / modification</li>
-            <li>Gestion des rôles et des accès</li>
-          </ul>
-        </article>
-
-        <article class="card pad value-card">
-          <h3>API REST & logique métier</h3>
-          <p class="section-text section-text-tight">Architecture backend structurée, routes, services, base de données et organisation des flux de données.</p>
-          <ul class="list">
-            <li>Node.js / Express</li>
-            <li>MySQL, MongoDB, Sequelize, Mongoose</li>
-            <li>Authentification et règles métier</li>
-          </ul>
-        </article>
-
-        <article class="card pad value-card">
-          <h3>Interfaces utiles et responsives</h3>
-          <p class="section-text section-text-tight">Des écrans pensés pour être compréhensibles, pratiques et adaptés à différents contextes d'usage.</p>
-          <ul class="list">
-            <li>React, EJS et navigation claire</li>
-            <li>Responsive desktop / mobile</li>
-            <li>UX simple, orientée action</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-    <section id="competences" class="section container reveal">
-      <div class="section-head section-head-stack">
-        <div>
-          <h2>Technologies que j'utilise</h2>
-          <p class="section-text">Un socle volontairement resserré sur les technologies que j'utilise réellement dans mes projets et dans mon workflow quotidien.</p>
-        </div>
-      </div>
-
-      <div class="tech-logos-grid" aria-label="Technologies principales">
-        <article class="tech-logo-card card pad">
-          <i class="devicon-html5-plain colored" aria-hidden="true"></i>
-          <span>HTML5</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-css3-plain colored" aria-hidden="true"></i>
-          <span>CSS3</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
-          <span>JavaScript</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-react-original colored" aria-hidden="true"></i>
-          <span>React</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-nodejs-plain colored" aria-hidden="true"></i>
-          <span>Node.js</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-php-plain colored" aria-hidden="true"></i>
-          <span>PHP</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-nextjs-plain" aria-hidden="true"></i>
-          <span>Next.js</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-tailwindcss-original colored" aria-hidden="true"></i>
-          <span>Tailwind CSS</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-mysql-original colored" aria-hidden="true"></i>
-          <span>MySQL</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-postgresql-plain colored" aria-hidden="true"></i>
-          <span>PostgreSQL</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-mongodb-plain colored" aria-hidden="true"></i>
-          <span>MongoDB</span>
-        </article>
-        <article class="tech-logo-card card pad">
-          <i class="devicon-docker-plain colored" aria-hidden="true"></i>
-          <span>Docker</span>
-        </article>
-      </div>
-
-      <div class="tech-summary-grid">
-        <article class="card pad">
-          <h3>Front-end</h3>
-          <p class="section-text section-text-tight">Interfaces responsives, navigation claire, composants React et écrans orientés usage.</p>
-        </article>
-        <article class="card pad">
-          <h3>Back-end & données</h3>
-          <p class="section-text section-text-tight">Node.js, Express, API REST, JWT, Sequelize, Mongoose, logique métier et CRUD.</p>
-        </article>
-        <article class="card pad">
-          <h3>Workflow</h3>
-          <p class="section-text section-text-tight">Git, branches par features, intégration progressive, Postman, Figma et VS Code.</p>
-        </article>
-      </div>
-    </section>
-    <section id="projets" class="section container reveal">
-      <div class="projects-shell projects-shell-v71 projects-shell-dark">
-        <div class="section-head">
-          <div>
-            <h2>Projets</h2>
-            <p class="section-text">Des projets présentés avec leur vrai contexte : stage, projet de synthèse, titre professionnel ou projet de formation.</p>
-          </div>
-          <div class="project-legend project-legend-v71">
-            <span class="legend-chip">Activité professionnelle</span>
-            <span class="legend-chip">Stage en entreprise</span>
-            <span class="legend-chip">Projet de synthèse</span>
-            <span class="legend-chip">Projet de formation</span>
-          </div>
+        <div class="sh-panel" data-panel="projets" hidden>
+          <div class="sh-filters" id="filters"></div>
+          <div class="sh-cards" id="cards"></div>
         </div>
 
-        <div class="projects-grid-v71">
-          <article class="project-card-v71 card project-card-clickable project-card-featured" data-project="burovia" tabindex="0" role="button" aria-label="Ouvrir les détails du projet Burovia">
-            <button class="project-cover-v71 project-cover-trigger" data-project="burovia" type="button" aria-label="Voir les détails du projet Burovia">
-              <img src="assets/img/burovia-cover.png" alt="Capture du site Burovia.eu" loading="lazy" decoding="async" />
-              <span class="project-cover-hint">Cliquer pour voir plus</span>
-            </button>
-            <div class="project-card-body">
-              <div class="project-topline">
-                <span class="project-context-badge pro">Activité professionnelle</span>
-                <span class="project-context-note">Web RG Est</span>
-              </div>
-              <h3>Burovia</h3>
-              <p class="project-card-text">Site e-commerce d'accessoires de télétravail avec catalogue produits, panier, paiement Stripe et livraison FR/BE/LU. Conçu et développé par Web RG Est.</p>
-              <p class="project-card-proof">Montre : e-commerce complet, Stripe, PostgreSQL, architecture full stack et déploiement production.</p>
-              <div class="tags">
-                <span class="tag">React</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">Express</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Stripe</span>
-              </div>
-              <div class="project-actions-row">
-                <a class="btn project-action-link" href="https://burovia.eu" target="_blank" rel="noopener noreferrer">Voir le site</a>
-                <button class="btn btn-ghost project-trigger project-action-link" data-project="burovia" type="button">Voir plus</button>
-              </div>
+        <div class="sh-panel" data-panel="faq" hidden>
+          <details open><summary>Quand le profil est-il disponible ?</summary><p>Disponible à partir du 22 janvier, en France ou au Luxembourg (frontalier, à 20 min de la frontière).</p></details>
+          <details><summary>Quel est son vrai niveau d'expérience en management ?</summary><p>13 ans de Team Leader Logistique chez Stellantis (2012 à 2025), avec des équipes jusqu'à 25 personnes, après 10 ans comme opérateur sur le même site, complétés par une expérience en gestion de flux et support ERP chez Rotyre au Luxembourg.</p></details>
+          <details><summary>Quel rôle dans les chantiers Lean ?</summary><p>Acteur terrain, en tant que chef d'équipe : tournée kanban optimisée, zone de tri réaménagée, transfert du stock moteur DW, chantiers Kaizen et standards 5S. Je connais les outils (muda, Yamazumi, 5S, 5 pourquoi, notions de VSM) et surtout je sais les faire vivre avec une équipe.</p></details>
+          <details><summary>Et la partie IT / développement, c'est du concret ?</summary><p>Titre professionnel Développeur Web et Web Mobile (Bac+2, 2025), stage chez CK Charles Kieffer Group au Luxembourg, support applicatif et évolutions ERP (Laravel/Vue) chez Rotyre, et projets livrés de A à Z via Web RG Est.</p></details>
+          <details><summary>Quel niveau d'anglais ?</summary><p>A2 vers B1, avec une formation en cours au Cercle des Langues (cours du soir, objectif B2).</p></details>
+        </div>
+      </section>
+
+      <section class="sh-apps sh-reveal" id="applications" aria-labelledby="appsTitle">
+        <div class="sh-apps-head">
+          <h2 id="appsTitle">Mes petites applications pour simplifier le quotidien de votre entreprise</h2>
+          <p>Conçues par Web RG Est, à tester en ligne dès maintenant.</p>
+        </div>
+        <div class="sh-apps-list">
+          <article class="sh-app">
+            <img src="assets/img/traduction-app.jpg" alt="Capture de l'application Web RG Est / Traduction" loading="lazy">
+            <div class="sh-app-body">
+              <span class="sh-app-tag">SAV, multilingue</span>
+              <h3>Web RG Est / Traduction</h3>
+              <p>Écrire ou dicter en français, envoyer dans la langue du client (luxembourgeois, allemand, anglais, portugais...), comprendre les messages reçus. Avec la retraduction pour vérifier et les conseils « Bon à savoir ».</p>
+              <p class="sh-app-code">Testez-le pendant 24 h avec le code <strong>RG2026</strong></p>
+              <a class="sh-btn sh-btn-orange sh-btn-inline" href="https://webrgest-traduction.vercel.app" target="_blank" rel="noopener noreferrer">Tester le traducteur</a>
             </div>
           </article>
-
-          <article class="project-card-v71 card project-card-clickable project-card-featured" data-project="webrgest" tabindex="0" role="button" aria-label="Ouvrir les détails du projet Web RG Est">
-            <button class="project-cover-v71 project-cover-trigger" data-project="webrgest" type="button" aria-label="Voir les détails du projet Web RG Est">
-              <img src="assets/img/webrgest-cover.png" alt="Capture du site Web RG Est" loading="lazy" decoding="async" />
-              <span class="project-cover-hint">Cliquer pour voir plus</span>
-            </button>
-            <div class="project-card-body">
-              <div class="project-topline">
-                <span class="project-context-badge pro">Activité professionnelle</span>
-                <span class="project-context-note">Web RG Est</span>
-              </div>
-              <h3>Web RG Est</h3>
-              <p class="project-card-text">Site vitrine professionnel pour mon activité de création web et solutions digitales. SEO optimisé, blog intégré, design premium.</p>
-              <p class="project-card-proof">Montre : Next.js, Tailwind CSS, SEO avancé, déploiement Vercel et identité de marque.</p>
-              <div class="tags">
-                <span class="tag">Next.js</span>
-                <span class="tag">React</span>
-                <span class="tag">Tailwind CSS</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">Vercel</span>
-              </div>
-              <div class="project-actions-row">
-                <a class="btn project-action-link" href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Voir le site</a>
-                <button class="btn btn-ghost project-trigger project-action-link" data-project="webrgest" type="button">Voir plus</button>
-              </div>
+          <article class="sh-app">
+            <img src="assets/img/lean-app-cover.jpg" alt="Capture de l'application Web RG Est / Logistique" loading="lazy">
+            <div class="sh-app-body">
+              <span class="sh-app-tag">Lean, terrain</span>
+              <h3>Web RG Est / Logistique</h3>
+              <p>Le rituel terrain Lean sur le téléphone : tableau kanban, rituel SQCDP de 5 minutes, plan d'actions et KPI automatiques.</p>
+              <p class="sh-app-code">Accès libre, sans code</p>
+              <a class="sh-btn sh-btn-orange sh-btn-inline" href="https://webrgest-logistique.vercel.app" target="_blank" rel="noopener noreferrer">Tester l'application</a>
             </div>
           </article>
-
-          <article class="project-card-v71 card project-card-clickable project-card-featured" data-project="oliwood" tabindex="0" role="button" aria-label="Ouvrir les détails du projet Oli'Wood">
-            <button class="project-cover-v71 project-cover-trigger" data-project="oliwood" type="button" aria-label="Voir les détails du projet Oli'Wood">
-              <img src="assets/img/oliwood-accueil.jpg" alt="Capture du site Oli'Wood" loading="lazy" decoding="async" />
-              <span class="project-cover-hint">Cliquer pour voir plus</span>
-            </button>
-            <div class="project-card-body">
-              <div class="project-topline">
-                <span class="project-context-badge pro">Activité professionnelle</span>
-                <span class="project-context-note">Client Web RG Est</span>
-              </div>
-              <h3>Oli'Wood</h3>
-              <p class="project-card-text">Site vitrine livré et en ligne pour une entreprise de charpente et construction bois du Jura : galerie de réalisations, demande de devis en ligne et back-office complet.</p>
-              <p class="project-card-proof">Montre : projet client livré, back-office sécurisé, base de données, thèmes saisonniers activables en un clic.</p>
-              <div class="tags">
-                <span class="tag">Next.js</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">Tailwind CSS</span>
-                <span class="tag">Prisma</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Supabase</span>
-              </div>
-              <div class="project-actions-row">
-                <a class="btn project-action-link" href="https://oliwood-jura.fr" target="_blank" rel="noopener noreferrer">Voir le site</a>
-                <button class="btn btn-ghost project-trigger project-action-link" data-project="oliwood" type="button">Voir plus</button>
-              </div>
+          <article class="sh-app">
+            <img src="assets/img/habilitations-app.png" alt="Planning de rotation dans l'application Web RG Est / Habilitations" loading="lazy">
+            <div class="sh-app-body">
+              <span class="sh-app-tag">Équipe, compétences</span>
+              <h3>Web RG Est / Habilitations</h3>
+              <p>Suivre les habilitations par opérateur et par poste, gérer les audits et les papiers signés, puis générer automatiquement un planning de rotation selon les personnes présentes.</p>
+              <p class="sh-app-code">Planning recalculé selon les absences et les habilitations valides</p>
+              <a class="sh-btn sh-btn-orange sh-btn-inline" href="https://webrgest-habilitations.vercel.app" target="_blank" rel="noopener noreferrer">Voir l'application</a>
             </div>
           </article>
-
-          <article class="project-card-v71 card project-card-clickable project-card-featured" data-project="auction" tabindex="0" role="button" aria-label="Ouvrir les détails du projet Auction Showcase">
-            <button class="project-cover-v71 project-cover-trigger" data-project="auction" type="button" aria-label="Voir les détails du projet Auction Showcase">
-              <img src="assets/img/auction-cover.webp" alt="Capture du projet Auction Showcase" loading="lazy" decoding="async" />
-              <span class="project-cover-hint">Cliquer pour voir plus</span>
-            </button>
-            <div class="project-card-body">
-              <div class="project-topline">
-                <span class="project-context-badge stage">Stage en entreprise</span>
-                <span class="project-context-note">CK Charles Kieffer</span>
-              </div>
-              <h3>Auction Showcase</h3>
-              <p class="project-card-text">Application d'enchères internes en temps réel avec authentification Azure, interface d'administration et démonstration vidéo.</p>
-              <p class="project-card-proof">Montre : interface métier, temps réel, lisibilité produit et contexte pro.</p>
-              <div class="tags">
-                <span class="tag">Node.js</span>
-                <span class="tag">Express</span>
-                <span class="tag">EJS</span>
-                <span class="tag">WebSocket</span>
-                <span class="tag">MySQL</span>
-              </div>
-              <div class="project-actions-row">
-                <a class="btn project-action-link" href="https://www.youtube.com/watch?v=fjJrTaBJ95k" target="_blank" rel="noopener noreferrer">Démo vidéo</a>
-                <button class="btn btn-ghost project-trigger project-action-link" data-project="auction" type="button">Voir plus</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card-v71 card project-card-clickable project-card-featured" data-project="greenbin" tabindex="0" role="button" aria-label="Ouvrir les détails du projet GreenBin">
-            <button class="project-cover-v71 project-cover-trigger" data-project="greenbin" type="button" aria-label="Voir les détails du projet GreenBin">
-              <img src="assets/img/greenbin-dashboard.png" alt="Capture du dashboard GreenBin" loading="lazy" decoding="async" />
-              <span class="project-cover-hint">Cliquer pour voir plus</span>
-            </button>
-            <div class="project-card-body">
-              <div class="project-topline">
-                <span class="project-context-badge title-pro">Titre professionnel DWWM</span>
-                <span class="project-context-note">Projet de présentation</span>
-              </div>
-              <h3>GreenBin</h3>
-              <p class="project-card-text">Dashboard de gestion des déchets avec rôles, utilisateurs, formulaires métier et logique full stack.</p>
-              <p class="project-card-proof">Montre : workflow Git propre, back-office, Docker et structuration complète.</p>
-              <div class="tags">
-                <span class="tag">React</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">Express</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Docker</span>
-              </div>
-              <div class="project-actions-row">
-                <button class="btn btn-ghost project-trigger project-action-link" data-project="greenbin" type="button">Voir plus</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card-v71 card project-card-clickable project-card-featured" data-project="artisan" tabindex="0" role="button" aria-label="Ouvrir les détails du projet Trouve Ton Artisan">
-            <button class="project-cover-v71 project-cover-trigger" data-project="artisan" type="button" aria-label="Voir les détails du projet Trouve Ton Artisan">
-              <img src="assets/img/artisan-home-desktop.png" alt="Capture du projet Trouve Ton Artisan" loading="lazy" decoding="async" />
-              <span class="project-cover-hint">Cliquer pour voir plus</span>
-            </button>
-            <div class="project-card-body">
-              <div class="project-topline">
-                <span class="project-context-badge study">Projet de synthèse</span>
-                <span class="project-context-note">Fin de formation</span>
-              </div>
-              <h3>Trouve Ton Artisan</h3>
-              <p class="project-card-text">Plateforme de recherche d'artisans avec fiches détaillées, contact et expérience responsive desktop / mobile.</p>
-              <p class="project-card-proof">Montre : parcours utilisateur, responsive, React Router et API REST.</p>
-              <div class="tags">
-                <span class="tag">React</span>
-                <span class="tag">Express</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Sequelize</span>
-                <span class="tag">Responsive</span>
-              </div>
-              <div class="project-actions-row">
-                <button class="btn btn-ghost project-trigger project-action-link" data-project="artisan" type="button">Voir plus</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card-v71 card project-card-clickable project-card-featured" data-project="russell" tabindex="0" role="button" aria-label="Ouvrir les détails du projet Port de plaisance Russell">
-            <button class="project-cover-v71 code-cover-v71 project-cover-trigger" data-project="russell" type="button" aria-label="Voir les détails du projet Port de plaisance Russell">
-              <img src="assets/img/russell-cover-v71.jpg" alt="Montage visuel du projet Russell" loading="lazy" decoding="async" />
-              <span class="project-cover-hint">Cliquer pour voir plus</span>
-            </button>
-            <div class="project-card-body">
-              <div class="project-topline">
-                <span class="project-context-badge training">Projet de formation</span>
-                <span class="project-context-note">API & architecture backend</span>
-              </div>
-              <h3>Port de plaisance Russell</h3>
-              <p class="project-card-text">Application de gestion portuaire avec API REST, JWT, CRUD complet, vues EJS et séparation claire des responsabilités.</p>
-              <p class="project-card-proof">Montre : architecture backend, services, routes, modèles et logique métier.</p>
-              <div class="tags">
-                <span class="tag">Node.js</span>
-                <span class="tag">Express</span>
-                <span class="tag">MongoDB</span>
-                <span class="tag">JWT</span>
-                <span class="tag">EJS</span>
-              </div>
-              <div class="project-actions-row">
-                <button class="btn btn-ghost project-trigger project-action-link" data-project="russell" type="button">Voir plus</button>
-              </div>
+          <article class="sh-app sh-app-more">
+            <div class="sh-app-body">
+              <span class="sh-app-tag">Vos idées</span>
+              <h3>D'autres idées ?</h3>
+              <p>Suivi de formations, organisation d'équipe, petit outil du quotidien : si vous avez une idée ou quoi que ce soit qui pourrait vous faciliter le travail, n'hésitez pas à me contacter.</p>
+              <a class="sh-btn sh-btn-yellow sh-btn-inline" href="mailto:gilles.dev57@outlook.fr?subject=Une%20id%C3%A9e%20d'application">Me contacter</a>
             </div>
           </article>
         </div>
+      </section>
+
+      <section class="sh-related sh-reveal">
+        <h2 class="sh-h2">Les recruteurs ayant consulté ce profil ont aussi regardé</h2>
+        <div class="sh-related-list">
+          <a href="hireme.html"><strong>Le CV qui postule à votre place</strong><span>4 questions, un dossier adapté à votre entreprise</span></a>
+          <a href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer"><strong>CV Gestionnaire IT (PDF ATS)</strong><span>Support N1/N2, ERP, projets IT et automatisation</span></a>
+          <a href="assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf" target="_blank" rel="noopener noreferrer"><strong>CV Logistique (PDF ATS)</strong><span>Flux B2B, management, Lean, ISO 9001 &amp; HACCP</span></a>
+          <a href="https://www.linkedin.com/in/gilles-ruszczycki/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong><span>Mon profil professionnel</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sh-foot">
+      <a href="#" id="backTop">Retour en haut</a>
+      <p>© <span id="year"></span> Gilles Ruszczycki · <a href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Web RG Est</a> · <a href="portfolio-classique.html">Version classique</a> · Page au format fiche produit, sans lien avec un site marchand.</p>
+    </footer>
+  </div>
+
+  <div class="sh-drawer" id="drawer" aria-hidden="true">
+    <div class="sh-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="sh-drawer-head">
+        <h2 id="drawerTitle">Ma sélection</h2>
+        <button type="button" id="drawerClose" aria-label="Fermer">✕</button>
       </div>
-    </section>
-
-    <section id="parcours" class="section container reveal">
-      <h2>Parcours</h2>
-      <div class="timeline">
-        <div class="timeline-item card pad">
-          <div class="timeline-date">2025 à aujourd'hui</div>
-          <h3>Fondateur de Web RG Est</h3>
-          <ul class="list">
-            <li>Création de sites vitrines, applications web et solutions e-commerce</li>
-            <li>Accompagnement digital des entreprises de l'Est de la France</li>
-            <li>Stack moderne : Next.js, React, Tailwind CSS, Vercel</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item card pad">
-          <div class="timeline-date">10/2025 à 12/2025</div>
-          <h3>Stage Développeur Web : CK Charles Kieffer, Luxembourg</h3>
-          <ul class="list">
-            <li>Application d'enchères internes en temps réel</li>
-            <li>Travail sur l'interface, la navigation et l'administration</li>
-            <li>Développement par fonctionnalités avec Git et pull requests</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item card pad">
-          <div class="timeline-date">09/2024 à 07/2025</div>
-          <h3>Formation Développeur Web et Web Mobile Full Stack</h3>
-          <ul class="list">
-            <li>Conception d'applications web full stack</li>
-            <li>Front-end React, responsive design et navigation</li>
-            <li>Back-end Node.js / Express, SQL et NoSQL</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item card pad">
-          <div class="timeline-date">10/2002 à 07/2025</div>
-          <h3>Team Leader Logistique : Stellantis (Trémery)</h3>
-          <ul class="list">
-            <li>Management d'équipes jusqu'à 25 personnes</li>
-            <li>Lean Management, organisation des flux et amélioration continue</li>
-            <li>Résolution de problèmes opérationnels dans un environnement exigeant</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section container reveal">
-      <h2>Contact</h2>
-      <div class="grid-2 contact-grid">
-        <div class="card pad">
-          <h3>Échangeons</h3>
-          <p class="section-text section-text-tight">
-            Vous avez un projet web ? Besoin d'un site, d'une application ou d'une solution digitale ?
-            Contactez-moi via Web RG Est pour en discuter.
-          </p>
-
-          <ul class="list info-list">
-            <li>📍 Maizières-lès-Metz</li>
-            <li>📞 <a href="tel:+33637679995">06 37 67 99 95</a></li>
-            <li>✉️ <a href="mailto:gilles.dev57@outlook.fr">gilles.dev57@outlook.fr</a></li>
-          </ul>
-
-          <div class="contact-actions">
-            <a class="btn" href="hireme.html">Générer mon dossier pour votre entreprise</a>
-            <a class="btn btn-ghost" href="mailto:gilles.dev57@outlook.fr">Email direct</a>
-            <a class="btn btn-ghost" href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer">Télécharger le CV Gestionnaire IT</a>
-            <a class="btn btn-ghost" href="assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf" target="_blank" rel="noopener noreferrer">Télécharger le CV Logistique</a> 
-          </div>
-
-          <div class="contact-links">
-            <a href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Web RG Est</a>
-            <a href="https://www.linkedin.com/in/gilles-ruszczycki/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-
-          </div>
-        </div>
-
-        <form class="card pad form" id="contactForm">
-          <h3>Message rapide</h3>
-
-          <label>
-            Nom
-            <input name="name" required placeholder="Votre nom" autocomplete="name" />
-          </label>
-
-          <label>
-            Email
-            <input name="email" type="email" required placeholder="votre@email.com" autocomplete="email" />
-          </label>
-
-          <label>
-            Message
-            <textarea name="message" rows="5" required placeholder="Bonjour Gilles, ..." autocomplete="off"></textarea>
-          </label>
-
-          <button class="btn" type="submit">Préparer un email</button>
-          <p class="hint" id="formHint"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <div>
-          <p class="modal-kicker" id="modalKicker">Projet</p>
-          <h3 id="modalTitle">Titre</h3>
-        </div>
-        <button class="modal-close" id="modalClose" aria-label="Fermer">✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-actions" id="modalActions"></div>
+      <ul id="drawerList"></ul>
+      <p class="sh-drawer-empty" id="drawerEmpty">Votre sélection est vide. Choisissez une version et cliquez sur « Ajouter à ma sélection ».</p>
+      <a class="sh-btn sh-btn-yellow" id="drawerMail" href="mailto:gilles.dev57@outlook.fr">Me contacter pour un entretien</a>
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Gilles Ruszczycki · Portfolio · <a href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Web RG Est</a></p>
-      <div class="footer-links">
-        <a href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Web RG Est</a>
-        <a href="https://www.linkedin.com/in/gilles-ruszczycki/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-
-      </div>
-    </div>
-  </footer>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer l'image">✕</button>
+  <div class="sh-lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" id="lightboxClose" aria-label="Fermer l'image">✕</button>
     <img id="lightboxImg" src="" alt="Capture agrandie">
   </div>
 
-  <script src="script.js?v=8.2"></script>
+  <script src="intro.js?v=1.0"></script>
+  <script src="profil.js?v=3.0"></script>
 </body>
 
 </html>
