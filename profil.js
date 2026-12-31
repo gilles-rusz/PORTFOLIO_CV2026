@@ -1,65 +1,45 @@
 const VERSIONS = {
-  hybride: {
-    name: 'Hybride',
-    crumb: 'Logistique & Développement',
-    title: 'Profil Hybride : Team Leader Logistique Lean & Développeur Full-Stack',
-    box: ['Profil hybride', 'Logistique <em>×</em> Développement'],
-    price: 'Sur devis / Disponible immédiatement',
-    cv: 'assets/cv/CV_Gilles_Ruszczycki_Profil_Complet.pdf',
-    calc: true,
+  it: {
+    name: 'Gestionnaire IT',
+    crumb: 'Gestionnaire IT & Support',
+    title: 'Gestionnaire IT, Support Applicatif & Digitalisation',
+    box: ['Gestionnaire IT', 'Support <em>×</em> Digitalisation'],
+    price: 'CDI / Disponible dès le 22 janvier',
+    cv: 'assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf',
     features: [
-      ['⚙️', 'Optimisation des process', 'Amélioration continue, Lean management, KPI, efficacité opérationnelle.'],
-      ['</>', 'Développement web full stack', 'Front et back, React, Next.js, Node.js, SQL, outils sur mesure.'],
-      ['📍', 'Réseau : Grand Est / Luxembourg / Remote', 'Disponible sur site, en télétravail ou en mission.']
+      ['🛠️', 'Support N1/N2 & ERP', 'Support applicatif, diagnostic d\u2019incidents et évolutions ERP (Laravel, Vue/Nuxt) chez Rotyre au Luxembourg.'],
+      ['</>', 'Projets IT & automatisation', 'Réalisation de projets numériques de A à Z (Web RG Est), workflows n8n, React/Next.js, Node.js, SQL, Docker.'],
+      ['🛡️', 'Sécurité, RGPD & coordination', 'Gestion des accès, sauvegardes, documentation, pilotage de prestataires externes et 13 ans de management d\u2019équipe.']
     ],
     description: [
-      "Un profil rare : 22 ans d'industrie chez Stellantis, dont 13 ans de Team Leader Logistique, et un titre de développeur web full stack obtenu en 2025.",
-      "Je connais le terrain, ses flux, ses équipes et ses indicateurs, et je sais construire les outils numériques qui le simplifient : tableaux de bord, suivi des actions, automatisations.",
-      "Idéal pour un poste de team leader, de coordinateur logistique ou de digitalisation des opérations."
+      "Titre professionnel Développeur Web et Web Mobile (Bac+2, 2025), complété par une expérience opérationnelle en support applicatif et évolutions ERP chez Rotyre au Luxembourg, ainsi que des projets complets livrés via Web RG Est.",
+      "J\u2019assure le lien entre les utilisateurs, la direction et les prestataires techniques : résolution d\u2019incidents, digitalisation de processus internes, automatisation et rédaction de procédures claires.",
+      "Mon atout : 22 ans en entreprise (dont 13 ans de management chez Stellantis), donc des solutions fiables et pensées pour le terrain."
     ]
   },
   logistique: {
     name: 'Logistique',
-    crumb: 'Logistique & Lean',
-    title: 'Team Leader Logistique : Management d\u2019équipe, Lean & amélioration des process',
-    box: ['Team Leader', 'Logistique <em>×</em> Lean'],
-    price: 'Sur devis / Disponible immédiatement',
-    cv: 'assets/cv/CV_Gilles_Ruszczycki_Responsable_Logistique_ATS.pdf',
-    calc: true,
+    crumb: 'Logistique & Administratif',
+    title: 'Coordinateur Logistique & Administratif : Flux, ERP, Lean & Management',
+    box: ['Logistique', 'Flux <em>×</em> Lean'],
+    price: 'CDI / Disponible dès le 22 janvier',
+    cv: 'assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf',
     features: [
-      ['👥', 'Management d\u2019équipe', '13 ans de management chez Stellantis, équipes jusqu\u2019à 25 personnes : plannings, absences, polyvalence et habilitations.'],
-      ['📈', 'Lean & performance', 'PDCA, 5 pourquoi, 5S, standardisation, suivi des KPI qualité et sécurité.'],
-      ['🧩', 'Digitalisation des process', 'Mon application de rituel terrain SQCDP, en ligne et testable, et des outils de suivi que je développe moi-même.']
+      ['📦', 'Commandes, tracking & fournisseurs', 'Suivi administratif des commandes B2B, tracking transporteurs, fournisseurs et anomalies flux ERP/CSV/FTP chez Rotyre (Luxembourg).'],
+      ['👥', 'Management d\u2019équipe', '13 ans de Team Leader Logistique chez Stellantis (équipes jusqu\u2019à 25 personnes) : plannings, polyvalence et habilitations.'],
+      ['📈', 'Lean, ISO 9001 & HACCP', 'Kaizen, 5S, Kanban, standards qualité ISO 9001 et CAP/BEP Pâtissier (hygiène alimentaire, normes HACCP et chaîne du froid).']
     ],
     description: [
-      "Team Leader Logistique chez Stellantis de 2012 à 2025, sur un site certifié ISO 9001, ISO 14001 et IATF 16949, avec des équipes jusqu\u2019à 25 personnes.",
-      "Organisation du travail, approvisionnement des lignes, régulation du stock (correction des écarts, ajout ou retrait de palettes et de pièces), plannings et rotation des postes, habilitations des opérateurs, sécurité, qualité, formation des nouveaux et amélioration continue au quotidien.",
-      "Ma touche en plus : je transforme les besoins du terrain en outils numériques simples, pour fiabiliser le suivi et gagner du temps."
-    ]
-  },
-  dev: {
-    name: 'Développeur',
-    crumb: 'Développement web',
-    title: 'Développeur Web Full Stack : React, Next.js, Node.js & SQL',
-    box: ['Développeur', 'Full stack <em>×</em> Web RG Est'],
-    price: 'Sur devis / Disponible immédiatement',
-    cv: 'assets/cv/CV_Gilles_Ruszczycki_Developpeur_Web_Full_Stack_ATS.pdf',
-    features: [
-      ['</>', 'Stack moderne', 'React, Next.js, TypeScript, Node.js, Express, PostgreSQL, MySQL, Prisma.'],
-      ['🚀', 'Projets livrés en production', 'Oli\u2019Wood, Burovia, Web RG Est : en ligne et utilisés.'],
-      ['🛠️', 'Outils métier & automatisation', 'Back-offices, tableaux de bord, n8n, Git, Docker, Vercel.']
-    ],
-    description: [
-      "Titre professionnel Développeur Web et Web Mobile (Bac+2, 2025), stage chez CK Charles Kieffer Group au Luxembourg, puis création de Web RG Est.",
-      "Je conçois et livre des sites et applications de A à Z : besoin du client, maquette, développement, mise en ligne et maintenance.",
-      "Mon atout : 22 ans en entreprise, donc des outils pensés pour les utilisateurs réels, pas seulement pour la démo."
+      "22 ans d\u2019expérience chez Stellantis (dont 13 ans comme Team Leader Logistique sur site ISO 9001 / IATF 16949), complétés chez Rotyre au Luxembourg par la gestion administrative des commandes B2B, du tracking transporteurs et du suivi fournisseurs.",
+      "Organisation du travail, approvisionnement des lignes, suivi des anomalies et coordination inter-services (SAV, Comptabilité, IT), avec une solide maîtrise des ERP et d\u2019Excel.",
+      "Titulaire également d\u2019un CAP/BEP Pâtissier, Chocolatier, Confiseur, Glacier, je connais concrètement les exigences d\u2019hygiène alimentaire, les normes HACCP et la chaîne du froid."
     ]
   }
 };
 
-const ALL = ['hybride', 'logistique', 'dev'];
-const LOG = ['hybride', 'logistique'];
-const WEB = ['hybride', 'dev'];
+const ALL = ['it', 'logistique'];
+const LOG = ['logistique'];
+const WEB = ['it'];
 
 const PROJECTS = [
   { v: ALL, id: 'lean-app', cat: 'outil', title: 'Web RG Est / Logistique', img: 'assets/img/lean-app-cover.jpg', text: "Mon application de rituel terrain : tableau kanban, rituel SQCDP de 5 minutes, plan d'actions et KPI automatiques. Pensée pour le mobile.", tags: ['Lean', 'SQCDP', 'Next.js'], url: 'https://webrgest-logistique.vercel.app', label: "Tester l'application" },
@@ -87,7 +67,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const external = (url) => /^https?:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
-let current = 'hybride';
+let current = 'it';
 let selection = [];
 try { selection = JSON.parse(localStorage.getItem('profilSelection') || '[]'); } catch { selection = []; }
 
@@ -100,7 +80,8 @@ function renderVariants() {
 }
 
 function setVersion(key) {
-  if (!VERSIONS[key]) key = 'hybride';
+  if (key === 'dev') key = 'it';
+  if (!VERSIONS[key]) key = 'it';
   current = key;
   const v = VERSIONS[key];
   $('pTitle').textContent = v.title;
@@ -120,9 +101,6 @@ function setVersion(key) {
   renderThumbs();
   showStage('box');
   renderCards();
-  $('calcTab').hidden = !v.calc;
-  $('calcBtn').hidden = !v.calc;
-  if (!v.calc && $('calcTab').getAttribute('aria-selected') === 'true') openTab('description');
   const url = new URL(location.href);
   url.searchParams.set('version', key);
   history.replaceState(null, '', url);
@@ -184,28 +162,6 @@ function renderCards(filter = 'all', query = '') {
   $('cards').querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => openLightbox(b.dataset.zoom)));
 }
 
-const nf = (n, d = 0) => n.toLocaleString('fr-FR', { maximumFractionDigits: d });
-
-function initCalc() {
-  const ids = ['cOps', 'cMin', 'cDays', 'cRate', 'cPct'];
-  const update = () => {
-    const [ops, min, days, rate, pct] = ids.map((id) => Math.max(0, parseFloat($(id).value) || 0));
-    const lostH = ops * min * days / 60;
-    const gainH = lostH * pct / 100;
-    $('cPctOut').textContent = `${pct} %`;
-    $('rPct').textContent = pct;
-    $('rLostH').textContent = `${nf(lostH)} h`;
-    $('rLostE').textContent = `${nf(lostH * rate)} €`;
-    $('rGainH').textContent = `${nf(gainH)} h`;
-    $('rGainE').textContent = `${nf(gainH * rate)} €`;
-    $('rFte').textContent = nf(gainH / 1607, 1);
-    const body = `Bonjour Gilles,\n\nNos chiffres : ${ops} opérations par jour, ${min} minutes perdues par opération, ${days} jours par an, ${rate} € de l'heure.\nTemps perdu : ${nf(lostH)} h par an (${nf(lostH * rate)} €).\nObjectif de réduction de ${pct} % : ${nf(gainH)} h et ${nf(gainH * rate)} € par an.\n\nParlons-en.`;
-    $('calcMail').href = `mailto:gilles.dev57@outlook.fr?subject=${encodeURIComponent('Calcul de gains, profil logistique')}&body=${encodeURIComponent(body)}`;
-  };
-  ids.forEach((id) => $(id).addEventListener('input', update));
-  update();
-}
-
 function openTab(name) {
   document.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
   document.querySelectorAll('.sh-panel').forEach((p) => { p.hidden = p.dataset.panel !== name; });
@@ -213,7 +169,7 @@ function openTab(name) {
 
 function openFromHash() {
   const tab = location.hash.slice(1);
-  if (!['projets', 'calcul', 'faq'].includes(tab) || $('calcTab').hidden && tab === 'calcul') return;
+  if (!['projets', 'faq'].includes(tab)) return;
   openTab(tab);
   $('onglets').scrollIntoView({ behavior: 'smooth' });
 }
@@ -248,7 +204,7 @@ function saveSelection() {
     updateAddBtn();
   }));
   const names = selection.map((k) => VERSIONS[k].name.toLowerCase()).join(', ');
-  $('drawerMail').href = `mailto:gilles.dev57@outlook.fr?subject=${encodeURIComponent('Entretien, profil ' + (names || 'hybride'))}`;
+  $('drawerMail').href = `mailto:gilles.dev57@outlook.fr?subject=${encodeURIComponent('Entretien, profil ' + (names || 'gestionnaire IT'))}`;
 }
 
 function updateAddBtn() {
@@ -265,8 +221,7 @@ function toggleDrawer(open) {
 document.addEventListener('DOMContentLoaded', () => {
   selection = selection.filter((k) => VERSIONS[k]);
   const params = new URLSearchParams(location.search);
-  setVersion(params.get('version') || 'hybride');
-  initCalc();
+  setVersion(params.get('version') || 'it');
   saveSelection();
   bindTabLinks();
 
