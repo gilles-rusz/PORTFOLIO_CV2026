@@ -330,6 +330,9 @@ const STACK = [
 
 /* Compétences d'analyse fonctionnelle : le pont entre le métier et la technique. */
 const ANALYST_SKILLS = [
+  { id: 'supportapp', label: 'Support applicatif et incidents (N1/N2)', level: 'ok' },
+  { id: 'parc', label: 'Gestion de parc informatique & Microsoft 365', level: 'partial' },
+  { id: 'rgpd', label: 'Conformité RGPD, sauvegardes et SSI', level: 'partial' },
   { id: 'recueil', label: 'Recueil du besoin métier', level: 'ok' },
   { id: 'specrec', label: 'Rédaction de spécifications', level: 'ok' },
   { id: 'userstory', label: 'User stories et critères d\'acceptation', level: 'ok' },
@@ -377,9 +380,6 @@ const FIELD_SKILLS = [
   { id: 'erp', label: 'Logiciel de gestion de stock (Hermès, Maestro)', level: 'ok' },
   { id: 'wms', label: 'WMS du marché', level: 'partial' },
   { id: 'sap', label: 'SAP', level: 'no' },
-  { id: 'supportapp', label: 'Support applicatif et incidents (N1/N2)', level: 'ok', devOnly: true },
-  { id: 'parc', label: 'Gestion de parc informatique & Microsoft 365', level: 'partial', devOnly: true },
-  { id: 'rgpd', label: 'Conformité RGPD, sauvegardes et SSI', level: 'partial', devOnly: true },
   { id: 'anglais', label: 'Anglais professionnel', level: 'partial' },
   { id: 'compta', label: 'Comptabilité et paie', level: 'no' }
 ];
@@ -398,7 +398,6 @@ function needInTrack(need, trackId) {
 }
 
 function skillInTrack(skill, trackId) {
-  if (skill.devOnly) return trackId === 'dev';
   if (STACK.includes(skill)) return trackId === 'dev';
   if (FIELD_SKILLS.includes(skill)) return trackId === 'logi';
   return trackId === 'dev';
