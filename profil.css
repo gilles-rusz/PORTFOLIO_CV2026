@@ -872,6 +872,22 @@ body.sh-entered .sh-anim-item:nth-child(3) { opacity: 1; transform: none; transi
 .sh-lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
 .sh-lightbox button { position: absolute; top: 16px; right: 20px; border: 0; background: #fff; border-radius: 50%; width: 42px; height: 42px; font-size: 18px; }
 
+/* Modale detail technique projet */
+.sh-modal { position: fixed; inset: 0; background: rgba(5, 10, 20, .65); display: grid; place-items: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 65; backdrop-filter: blur(4px); }
+.sh-modal.open { opacity: 1; pointer-events: auto; }
+.sh-modal-panel { background: #fff; border-radius: 16px; width: min(680px, 94vw); max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg); transform: translateY(14px) scale(.97); transition: transform .28s var(--ease); }
+.sh-modal.open .sh-modal-panel { transform: none; }
+.sh-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 20px 22px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 2; }
+.sh-modal-kicker { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--orange); margin-bottom: 2px; }
+.sh-modal-head h2 { margin: 0; font-size: 22px; }
+.sh-modal-head button { border: 1px solid var(--line); background: #f8fafc; border-radius: 50%; width: 36px; height: 36px; font-size: 16px; flex: 0 0 auto; }
+.sh-modal-head button:hover { background: #fff3e0; border-color: var(--orange); }
+.sh-modal-body { padding: 18px 22px 24px; display: grid; gap: 16px; }
+.sh-modal-cover { width: 100%; max-height: 260px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); }
+.sh-modal-section h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.sh-modal-section p { margin: 0; color: var(--soft); font-size: 14px; }
+.sh-modal-section ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; color: var(--soft); font-size: 14px; }
+
 /* Responsive */
 @media (max-width: 1120px) {
   .sh-product { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

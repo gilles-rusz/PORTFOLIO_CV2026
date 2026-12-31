@@ -51,7 +51,26 @@ const PROJECTS = [
   { v: WEB, id: 'oliwood', cat: 'client', title: "Oli'Wood", img: 'assets/img/oliwood-accueil.jpg', text: "Site livré pour une entreprise de charpente du Jura : réalisations, devis en ligne, back-office.", tags: ['Next.js', 'Prisma', 'PostgreSQL'], url: 'https://oliwood-jura.fr', label: 'Voir le site' },
   { v: WEB, id: 'oliwood-noel', cat: 'client', title: "Oli'Wood, thème de Noël", img: 'assets/img/oliwood-noel-accueil.jpg', text: "Décorations saisonnières activables en un clic depuis l'administration.", tags: ['Back-office', 'Thèmes'], url: 'https://oliwood-jura.fr', label: 'Voir le site' },
   { v: WEB, id: 'webrgest', cat: 'client', title: 'Web RG Est', img: 'assets/img/webrgest-cover.png', text: "Mon activité de création web et solutions digitales : site vitrine, SEO, blog.", tags: ['Next.js', 'Tailwind', 'SEO'], url: 'https://webrgest.fr', label: 'Voir le site' },
-  { v: WEB, id: 'burovia', cat: 'client', title: 'Burovia', img: 'assets/img/burovia-cover.png', text: "E-commerce d'accessoires de télétravail : catalogue, panier, paiement Stripe.", tags: ['React', 'Node.js', 'Stripe'], url: 'https://burovia.eu', label: 'Voir le site' },
+  {
+    v: WEB, id: 'burovia', cat: 'client', title: 'Burovia', img: 'assets/img/burovia-cover.png',
+    text: "E-commerce d'accessoires de télétravail : catalogue, panier, paiement Stripe.",
+    tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Stripe'],
+    label: 'Voir le détail technique',
+    details: {
+      kicker: 'Web RG Est · Étude technique (site archivé)',
+      context: "Boutique e-commerce complète conçue et déployée pour la vente d'accessoires de télétravail (confort, posture, organisation, périphériques) avec livraison France, Belgique et Luxembourg.",
+      features: [
+        'Catalogue produits avec catégories et filtres dynamiques',
+        'Panier persistant et tunnel de commande complet',
+        'Paiement sécurisé intégré via Stripe',
+        'Authentification utilisateurs et espace commandes',
+        'Newsletter et back-office de gestion des commandes',
+        'Interface responsive optimisée mobile',
+        'Déploiement production et administration sur VPS Hostinger'
+      ],
+      stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Stripe', 'VPS Hostinger']
+    }
+  },
   { v: WEB, id: 'auction', cat: 'pro', title: 'Auction Showcase (stage CK)', img: 'assets/img/auction-cover.png', text: "Enchères internes en temps réel avec authentification Azure.", tags: ['Node.js', 'WebSocket', 'MySQL'], url: 'https://www.youtube.com/watch?v=fjJrTaBJ95k', label: 'Démo vidéo' },
   { v: WEB, id: 'greenbin', cat: 'formation', title: 'GreenBin', img: 'assets/img/greenbin-dashboard.png', text: "Dashboard de gestion des déchets avec rôles et utilisateurs.", tags: ['React', 'Express', 'Docker'], url: 'portfolio-classique.html#projets', label: 'Détails' },
   { v: WEB, id: 'artisan', cat: 'formation', title: 'Trouve Ton Artisan', img: 'assets/img/artisan-home-desktop.png', text: "Recherche d'artisans responsive, fiches détaillées et contact.", tags: ['React', 'Sequelize', 'MySQL'], url: 'portfolio-classique.html#projets', label: 'Détails' },
@@ -61,7 +80,10 @@ const PROJECTS = [
 const FILTERS = [['all', 'Tous'], ['lean', 'Chantiers Lean'], ['outil', 'Outil terrain'], ['client', 'En ligne'], ['pro', 'Stage'], ['formation', 'Formation']];
 
 const projects = () => PROJECTS.filter((p) => p.v.includes(current));
-const projLink = (p, cls) => p.url ? `<a class="sh-btn ${cls} sh-btn-inline" href="${p.url}"${external(p.url)}>${esc(p.label)}</a>` : '';
+const projLink = (p, cls) => {
+  if (p.details) return `<button type="button" class="sh-btn ${cls} sh-btn-inline" data-details="${p.id}">${esc(p.label || 'Voir le détail')}</button>`;
+  return p.url ? `<a class="sh-btn ${cls} sh-btn-inline" href="${p.url}"${external(p.url)}>${esc(p.label)}</a>` : '';
+};
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -140,6 +162,7 @@ function showStage(id) {
   $('shotLinks').innerHTML = `${projLink(p, 'sh-btn-orange')}
     <a class="sh-btn sh-btn-line sh-btn-inline" href="#onglets" data-tab-link="projets">Tous les projets</a>`;
   bindTabLinks($('shotLinks'));
+  bindDetailsButtons($('shotLinks'));
 }
 
 function renderCards(filter = 'all', query = '') {
@@ -166,6 +189,41 @@ function renderCards(filter = 'all', query = '') {
        </div>
      </article>`).join('') : '<p class="sh-empty">Aucun projet ne correspond. Essayez « Lean », « Kanban » ou « React ».</p>';
   $('cards').querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => openLightbox(b.dataset.zoom)));
+  bindDetailsButtons($('cards'));
+}
+
+function bindDetailsButtons(root = document) {
+  root.querySelectorAll('[data-details]').forEach((b) => b.addEventListener('click', () => openDetailsModal(b.dataset.details)));
+}
+
+function openDetailsModal(id) {
+  const p = PROJECTS.find((x) => x.id === id && x.details);
+  if (!p || !$('techModal')) return;
+  const d = p.details;
+  $('techModalKicker').textContent = d.kicker;
+  $('techModalTitle').textContent = p.title;
+  $('techModalBody').innerHTML = `
+    <img class="sh-modal-cover" src="${p.img}" alt="Capture du projet ${esc(p.title)}">
+    <div class="sh-modal-section">
+      <h3>Contexte</h3>
+      <p>${esc(d.context)}</p>
+    </div>
+    <div class="sh-modal-section">
+      <h3>Architecture &amp; réalisations</h3>
+      <ul>${d.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+    </div>
+    <div class="sh-modal-section">
+      <h3>Stack technique</h3>
+      <p class="sh-tags">${d.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</p>
+    </div>`;
+  $('techModal').classList.add('open');
+  $('techModal').setAttribute('aria-hidden', 'false');
+}
+
+function closeDetailsModal() {
+  if (!$('techModal')) return;
+  $('techModal').classList.remove('open');
+  $('techModal').setAttribute('aria-hidden', 'true');
 }
 
 function openTab(name) {
@@ -243,7 +301,9 @@ document.addEventListener('DOMContentLoaded', () => {
   $('cartBtn').addEventListener('click', () => toggleDrawer(true));
   $('drawerClose').addEventListener('click', () => toggleDrawer(false));
   $('drawer').addEventListener('click', (e) => { if (e.target === $('drawer')) toggleDrawer(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); toggleDrawer(false); } });
+  if ($('techModalClose')) $('techModalClose').addEventListener('click', closeDetailsModal);
+  if ($('techModal')) $('techModal').addEventListener('click', (e) => { if (e.target === $('techModal')) closeDetailsModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); toggleDrawer(false); closeDetailsModal(); } });
   $('searchForm').addEventListener('submit', (e) => {
     e.preventDefault();
     openTab('projets');

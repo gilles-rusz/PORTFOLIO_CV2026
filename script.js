@@ -109,10 +109,8 @@ const listHtml = (items = []) => `
 
 const projects = {
   burovia: {
-    kicker: "Activité professionnelle • Web RG Est",
+    kicker: "Activité professionnelle • Web RG Est (site archivé)",
     title: "Burovia",
-    primaryLabel: "Voir le site",
-    primaryHref: "https://burovia.eu",
     body: `
       <div class="modal-grid">
         <div class="modal-gallery">
@@ -156,12 +154,6 @@ const projects = {
               { label: "PostgreSQL" },
               { label: "Stripe" },
               { label: "VPS Hostinger" }
-            ])}
-          </div>
-          <div class="meta-card">
-            <h4>Liens</h4>
-            ${linksHtml([
-              { label: "burovia.eu", href: "https://burovia.eu" }
             ])}
           </div>
         </div>
