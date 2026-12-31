@@ -445,11 +445,9 @@ const STACK_GAP_PLAN = {
 const PROJECTS = {
   burovia: {
     name: 'Burovia',
-    context: 'Web RG Est · en production',
-    text: "Boutique en ligne d'accessoires de télétravail : catalogue, panier, paiement Stripe, livraison France / Belgique / Luxembourg.",
-    tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Stripe'],
-    link: 'https://burovia.eu',
-    linkLabel: 'burovia.eu'
+    context: 'Web RG Est · étude technique (site archivé)',
+    text: "Boutique en ligne d'accessoires de télétravail : catalogue avec filtres, panier persistant, paiement Stripe, authentification et déploiement VPS.",
+    tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Stripe']
   },
   webrgest: {
     name: 'Web RG Est',
