@@ -4,297 +4,378 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gilles Ruszczycki : Portfolio &amp; CV, Gestionnaire IT &amp; Logistique</title>
-  <meta name="description" content="Portfolio et CV de Gilles Ruszczycki : Gestionnaire IT, Support Applicatif &amp; Digitalisation ou Coordinateur Logistique &amp; Administratif. 22 ans Stellantis, expérience Rotyre Luxembourg. Disponible dès le 22 janvier.">
+  <meta name="description" content="Portfolio interactif rétro-futuriste et CV de Gilles Ruszczycki : Gestionnaire IT, Support Applicatif et Digitalisation ou Coordinateur Logistique et Administratif. 22 ans Stellantis, expérience Rotyre Luxembourg. Disponible dès le 22 janvier.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f6f4ef">
+  <meta name="theme-color" content="#0066B1">
   <link rel="canonical" href="https://gilles-rusz.github.io/PORTFOLIO_CV2026/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="journal.css?v=1.2">
-  <noscript><style>#paperCover{display:none!important}body.ed-cover-pending{overflow:auto!important}</style></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="retro.css?v=1.0">
 </head>
-<body class="ed-cover-pending">
-  <!-- Une de grand quotidien animée + page qui se tourne en 3D -->
-  <div class="ed-cover-wrap" id="paperCover" role="dialog" aria-modal="true" aria-label="Une du journal Portfolio et CV">
-    <div class="ed-cover-sheet" id="paperSheet">
-      <div class="ed-paper-head">
-        <div class="ed-paper-meta">
-          <span>N° 2027 · ÉDITION SPÉCIALE</span>
-          <span>MOSELLE &amp; LUXEMBOURG · DISPO 22 JANVIER</span>
-        </div>
-        <div class="ed-paper-brand">Le Journal</div>
-        <div class="ed-paper-rubriques">
-          <span>Économie</span><i>|</i>
-          <span>Technologie</span><i>|</i>
-          <span>Innovation</span><i>|</i>
-          <span>Logistique</span><i>|</i>
-          <span>Développement Web</span>
-        </div>
+<body>
+  <div class="retro-shell">
+    <!-- Bandeau supérieur style brochure rétro-futuriste années 50 -->
+    <header class="retro-header">
+      <div class="retro-brand-wrap">
+        <a class="retro-brand" href="index.html">
+          <span class="retro-brand-name">GILLES RUSZCZYCKI</span>
+          <span class="retro-brand-sub">GESTIONNAIRE IT &amp; LOGISTIQUE · MOSELLE &amp; LUXEMBOURG</span>
+        </a>
+        <svg class="retro-star" viewBox="0 0 64 40" aria-hidden="true">
+          <path d="M4 34 Q28 24 44 12" fill="none" stroke="#FFD500" stroke-width="2" stroke-linecap="round"/>
+          <path d="M46 2 L48.5 11 L58 13 L48.5 15 L46 24 L43.5 15 L34 13 L43.5 11 Z" fill="#FFD500"/>
+        </svg>
       </div>
 
-      <div class="ed-paper-hero">
-        <h1 class="ed-paper-title">
-          Logistique &amp; Web :
-          <span>une alliance d'avenir</span>
-        </h1>
-        <p class="ed-paper-deck">Quand la logistique rencontre le développement web et le support IT, de nouvelles opportunités se dessinent.</p>
-      </div>
-
-      <figure class="ed-paper-visual">
-        <img src="assets/img/une-alliance.gif" alt="Illustration animée reliant la logistique au développement web">
-      </figure>
-
-      <div class="ed-cover-foot">
-        <span>GILLES RUSZCZYCKI · PORTFOLIO &amp; CV · 22 ANS STELLANTIS · ROTYRE LU · WEB RG EST</span>
-        <button type="button" class="ed-turn-btn" id="turnPageBtn">Tourner la page →</button>
-      </div>
-      <div class="ed-cover-curl" aria-hidden="true"></div>
-    </div>
-  </div>
-
-  <div class="ed-page">
-    <header class="ed-mast">
-      <a class="ed-brand" href="index.html">ÉDITION 2027 · GILLES RUSZCZYCKI</a>
-      <nav class="ed-nav" aria-label="Navigation principale">
-        <a href="#parcours">Parcours</a>
-        <a href="#realisations">Réalisations</a>
-        <a href="#applications">Applications</a>
-        <a href="#questions">Questions</a>
-        <a href="hireme.html">CV Interactif</a>
-      </nav>
-      <div class="ed-mast-actions">
-        <a class="ed-mast-cv" href="#mes-cv">Mes CV (PDF)</a>
-        <button type="button" class="ed-nav-replay" id="replayCoverBtn" title="Revoir la Une du journal">✦ Une</button>
-        <div class="ed-status"><span aria-hidden="true"></span> Dispo 22 jan.</div>
+      <div class="retro-header-actions">
+        <a class="retro-pill retro-pill-cv is-active" id="cvItTop" href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer">
+          CV IT (PDF)
+        </a>
+        <a class="retro-pill retro-pill-cv" id="cvLogTop" href="assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf" target="_blank" rel="noopener noreferrer">
+          CV LOGISTIQUE (PDF)
+        </a>
+        <button type="button" class="retro-pill retro-pill-util" id="readabilityBtn" aria-pressed="false" title="Basculer en mode haute lisibilité sans effets CRT">
+          LISIBILITÉ
+        </button>
+        <button type="button" class="retro-pill retro-pill-util" id="radioBtn" aria-pressed="false" title="Activer la radio rétro et les effets sonores">
+          <span class="radio-dot" aria-hidden="true"></span>
+          <span id="radioLabel">RADIO : OFF</span>
+        </button>
       </div>
     </header>
 
-    <main>
-      <section class="ed-hero">
-        <div class="ed-hero-head">
-          <div>
-            <p class="ed-kicker" id="heroKicker">DOSSIER DE CANDIDATURE · MOSELLE &amp; LUXEMBOURG</p>
-            <h1 class="ed-title" id="heroTitle">Terrain, <em>IT</em> &amp; Logistique.</h1>
-          </div>
-          <div class="ed-tracks" role="radiogroup" aria-label="Choisir le profil">
-            <button type="button" class="ed-track" data-track="it" role="radio" aria-checked="true">
-              <small>01</small> Gestionnaire IT &amp; Support
-            </button>
-            <button type="button" class="ed-track" data-track="logistique" role="radio" aria-checked="false">
-              <small>02</small> Logistique &amp; Administratif
-            </button>
-          </div>
-        </div>
+    <!-- Châssis métallique du terminal -->
+    <div class="bezel">
+      <div class="bezel-screw tl" aria-hidden="true"></div>
+      <div class="bezel-screw tr" aria-hidden="true"></div>
+      <div class="bezel-screw bl" aria-hidden="true"></div>
+      <div class="bezel-screw br" aria-hidden="true"></div>
 
-        <div class="ed-spread">
-          <div class="ed-lead-col">
-            <div>
-              <p class="ed-lead" id="heroLead"></p>
-              <p class="ed-sub" id="heroSub"></p>
-            </div>
-            <div class="ed-cv-box" id="mes-cv">
-              <div class="ed-cv-box-head">
-                <span class="ed-cv-badge">CV</span>
-                <strong>Télécharger mon CV (PDF ATS)</strong>
+      <div class="bezel-side left" aria-hidden="true">
+        <span class="vent"></span><span class="vent"></span><span class="vent"></span>
+        <span class="led-strip"><i></i><i></i><i></i></span>
+        <span class="vent"></span><span class="vent"></span>
+      </div>
+      <div class="bezel-side right" aria-hidden="true">
+        <span class="vent"></span><span class="vent"></span><span class="vent"></span>
+        <span class="led-strip"><i></i><i></i><i></i></span>
+        <span class="vent"></span><span class="vent"></span>
+      </div>
+
+      <!-- Écran CRT phosphore vert -->
+      <main class="crt-screen" id="crtScreen">
+        <div class="crt-scanlines" aria-hidden="true"></div>
+
+        <!-- Onglets principaux -->
+        <nav class="crt-tabs" role="tablist" aria-label="Sections du terminal">
+          <button type="button" class="crt-tab" role="tab" id="tab-stat" aria-controls="panel-stat" aria-selected="true" data-tab="stat">
+            <span class="tab-bracket">[</span> STAT <span class="tab-bracket">]</span>
+          </button>
+          <button type="button" class="crt-tab" role="tab" id="tab-inv" aria-controls="panel-inv" aria-selected="false" data-tab="inv">
+            INV <small>(PROJETS)</small>
+          </button>
+          <button type="button" class="crt-tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" data-tab="data">
+            DATA <small>(PARCOURS)</small>
+          </button>
+          <button type="button" class="crt-tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" data-tab="map">
+            MAP <small>(CONTACT)</small>
+          </button>
+        </nav>
+
+        <!-- PANEL 1 : STAT (Profil, Mascotte, Compétences & Perks) -->
+        <section class="crt-panel is-active" id="panel-stat" role="tabpanel" aria-labelledby="tab-stat">
+          <div class="stat-grid">
+            <div class="stat-left">
+              <div class="mascot-frame">
+                <div class="mascot-orbit" aria-hidden="true"></div>
+                <img src="assets/img/gilles-mascot.jpg" alt="Mascotte rétro-futuriste illustrée de Gilles Ruszczycki" width="640" height="640">
+                <span class="mascot-tag" id="mascotTag">OPÉRATEUR NIVEAU 22</span>
               </div>
-              <div class="ed-ctas">
-                <a class="ed-btn ed-btn-primary" id="cvItBtn" href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer">
-                  CV Gestionnaire IT (PDF) →
-                </a>
-                <a class="ed-btn ed-btn-outline" id="cvLogBtn" href="assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf" target="_blank" rel="noopener noreferrer">
-                  CV Logistique (PDF) →
-                </a>
-                <a class="ed-btn ed-btn-outline" href="hireme.html">CV Interactif</a>
+
+              <div class="track-switch" role="radiogroup" aria-label="Choisir le profil affiché">
+                <button type="button" class="track-btn" data-track="it" role="radio" aria-checked="true">
+                  <span class="track-num">01</span>
+                  <span>PROFIL IT &amp; SUPPORT</span>
+                </button>
+                <button type="button" class="track-btn" data-track="logistique" role="radio" aria-checked="false">
+                  <span class="track-num">02</span>
+                  <span>PROFIL LOGISTIQUE</span>
+                </button>
+              </div>
+
+              <a class="crt-action-link" href="hireme.html">
+                &gt; LANCER LE CV INTERACTIF (4 QUESTIONS)
+              </a>
+            </div>
+
+            <div class="stat-right">
+              <div class="stat-intro">
+                <p class="stat-kicker" id="statKicker">DOSSIER ACTIF : GESTIONNAIRE IT, SUPPORT &amp; DIGITALISATION</p>
+                <p class="stat-lead" id="statLead"></p>
+              </div>
+
+              <div class="skill-bars" id="skillBars" aria-label="Niveaux de compétences"></div>
+
+              <div class="kpi-row">
+                <button type="button" class="kpi-card" data-jump="data">
+                  <strong>22 ANS</strong>
+                  <span>STELLANTIS</span>
+                </button>
+                <button type="button" class="kpi-card" data-jump="data">
+                  <strong>ROTYRE</strong>
+                  <span>LUXEMBOURG</span>
+                </button>
+                <button type="button" class="kpi-card" data-jump="map">
+                  <strong>DISPO</strong>
+                  <span>22 JANVIER</span>
+                </button>
+              </div>
+
+              <div class="perks-box">
+                <div class="perks-head">
+                  <span>APTITUDES CLÉS (CLIQUEZ POUR DÉTAILER)</span>
+                  <span id="perkCode">PERK_01</span>
+                </div>
+                <div class="perks-list" id="perksList"></div>
+                <p class="perk-detail" id="perkDetail"></p>
               </div>
             </div>
           </div>
+        </section>
 
-          <figure class="ed-portrait">
-            <img src="assets/img/portrait.webp" alt="Portrait de Gilles Ruszczycki" width="420" height="520">
-            <figcaption>
-              <span>Gilles Ruszczycki · Frontalier LU</span>
-              <strong>CDI · 22 JAN.</strong>
-            </figcaption>
-          </figure>
-
-          <aside class="ed-stats" aria-label="Chiffres clés">
-            <div class="ed-stat">
-              <span class="ed-stat-num">22 ans</span>
-              <span class="ed-stat-label">Industrie &amp; flux (dont 13 ans Team Leader jusqu'à 25 personnes)</span>
-            </div>
-            <div class="ed-stat">
-              <span class="ed-stat-num">Bac+2</span>
-              <span class="ed-stat-label">Titre Pro Développeur Web (2025) · Support ERP &amp; Projets IT</span>
-            </div>
-            <div class="ed-stat">
-              <span class="ed-stat-num">ISO · HACCP</span>
-              <span class="ed-stat-label">Qualité ISO 9001, Lean/Kaizen, CAP/BEP alimentaire &amp; RGPD</span>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="ed-section ed-reveal" id="parcours">
-        <div class="ed-sec-head">
-          <h2>Ce que j'apporte <em>concrètement</em></h2>
-          <span id="trackBadge">PROFIL GESTIONNAIRE IT &amp; SUPPORT</span>
-        </div>
-
-        <div class="ed-pillars" id="pillars"></div>
-
-        <div class="ed-timeline">
-          <div class="ed-tl-item">
-            <span class="ed-tl-date">2026 · LUXEMBOURG</span>
-            <h3>Rotyre : Support ERP, Flux B2B &amp; Digitalisation</h3>
-            <p>Support applicatif quotidien (SAV, Comptabilité, Logistique), refonte orientée Lean du module tickets (Laravel / Vue), suivi des commandes B2B, tracking transporteurs et surveillance des flux fournisseurs CSV/FTP.</p>
+        <!-- PANEL 2 : INV (Projets, Applications en ligne & Chantiers Lean) -->
+        <section class="crt-panel" id="panel-inv" role="tabpanel" aria-labelledby="tab-inv" hidden>
+          <div class="inv-toolbar">
+            <div class="inv-filters" id="invFilters" role="group" aria-label="Filtrer l'inventaire des projets"></div>
+            <label class="inv-search">
+              <span class="sr-only">Rechercher dans les projets</span>
+              <input id="invSearch" type="search" placeholder="FILTRER (REACT, LEAN, ERP, n8n...)">
+            </label>
           </div>
-          <div class="ed-tl-item">
-            <span class="ed-tl-date">DEPUIS 2025 · GRAND EST</span>
-            <h3>Web RG Est : Conception d'applications &amp; automatisation</h3>
-            <p>Livraison d'applications métier sur mesure (React, Next.js, Node.js, PostgreSQL, Docker), workflows d'automatisation n8n, sécurisation des accès, sauvegardes et conformité RGPD.</p>
+
+          <div class="inv-layout">
+            <div class="inv-list" id="invList" role="listbox" aria-label="Liste des réalisations"></div>
+            <article class="inv-detail" id="invDetail" aria-live="polite"></article>
           </div>
-          <div class="ed-tl-item">
-            <span class="ed-tl-date">2003 à 2025 · STELLANTIS</span>
-            <h3>Team Leader Logistique (13 ans) &amp; Amélioration continue</h3>
-            <p>Encadrement jusqu'à 25 personnes sur site ISO 9001 / IATF 16949 : plannings, polyvalence, habilitations, chantiers Kaizen, 5S, Kanban, réduction des TMS et pilotage de flux tendus.</p>
+        </section>
+
+        <!-- PANEL 3 : DATA (Parcours en Quêtes, FAQ & Terminal Bonus) -->
+        <section class="crt-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+          <div class="data-grid">
+            <div class="data-col">
+              <div class="quest-active">
+                <div class="quest-badge">★ QUÊTE ACTIVE · CDI</div>
+                <h3>Prise de poste dès le 22 janvier</h3>
+                <p>Postes visés en Moselle et au Luxembourg : <strong>Gestionnaire IT, Support Applicatif &amp; Digitalisation</strong> ou <strong>Coordinateur Logistique, Administratif &amp; Team Leader</strong>.</p>
+                <div class="quest-actions">
+                  <a class="crt-btn" href="assets/cv/CV_Gilles_Ruszczycki_Gestionnaire_IT_ATS.pdf" target="_blank" rel="noopener noreferrer">CV IT (PDF)</a>
+                  <a class="crt-btn" href="assets/cv/CV_Gilles_Ruszczycki_Logistique_ATS.pdf" target="_blank" rel="noopener noreferrer">CV LOGISTIQUE (PDF)</a>
+                </div>
+              </div>
+
+              <h3 class="crt-subtitle">QUÊTES TERMINÉES (EXPÉRIENCES &amp; DIPLÔMES)</h3>
+              <div class="quest-list">
+                <article class="quest-item">
+                  <div class="quest-meta"><span>[✓] 2026</span><span>LUXEMBOURG</span></div>
+                  <h4>Rotyre : Support ERP, Flux B2B &amp; Digitalisation</h4>
+                  <p>Support applicatif quotidien (SAV, Comptabilité, Logistique), refonte orientée Lean du module tickets (Laravel / Vue), suivi des commandes B2B, tracking transporteurs et surveillance des flux fournisseurs CSV/FTP.</p>
+                </article>
+                <article class="quest-item">
+                  <div class="quest-meta"><span>[✓] DEPUIS 2025</span><span>GRAND EST</span></div>
+                  <h4>Web RG Est : Conception d'applications &amp; automatisation</h4>
+                  <p>Livraison d'applications métier sur mesure (React, Next.js, Node.js, PostgreSQL, Docker), workflows d'automatisation n8n, sécurisation des accès, sauvegardes et conformité RGPD.</p>
+                </article>
+                <article class="quest-item">
+                  <div class="quest-meta"><span>[✓] 2003 À 2025</span><span>STELLANTIS</span></div>
+                  <h4>Team Leader Logistique (13 ans) &amp; Amélioration continue</h4>
+                  <p>Encadrement jusqu'à 25 personnes sur site ISO 9001 / IATF 16949 : plannings, polyvalence, habilitations, chantiers Kaizen, 5S, Kanban, réduction des TMS et pilotage de flux tendus.</p>
+                </article>
+                <article class="quest-item">
+                  <div class="quest-meta"><span>[✓] DIPLÔMES</span><span>BAC+2 &amp; CAP/BEP</span></div>
+                  <h4>Titre Pro Développeur Web (2025) &amp; CAP/BEP Alimentaire</h4>
+                  <p>Reconversion technique validée en 2025 (full stack &amp; bases de données), complétée par un CAP/BEP Pâtissier, Chocolatier, Confiseur, Glacier (hygiène alimentaire, normes HACCP et chaîne du froid).</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="data-col">
+              <h3 class="crt-subtitle">FAQ RECRUTEURS</h3>
+              <div class="crt-faq">
+                <details open>
+                  <summary>Disponibilité et zone géographique ?</summary>
+                  <p>Disponible en CDI dès le <strong>22 janvier</strong>. Basé à Maizières-lès-Metz (Permis B, véhiculé), mobile sur l'axe <strong>Metz, Thionville, Luxembourg</strong> (Kirchberg, Esch, Mensdorf, Gasperich, Bettembourg).</p>
+                </details>
+                <details>
+                  <summary>Pourquoi deux CV distincts (IT et Logistique) ?</summary>
+                  <p>22 ans d'exploitation logistique (dont 13 ans de management) + reconversion Bac+2 Développeur Web appliquée en production chez Rotyre. Chaque CV ATS va droit au but selon le poste visé.</p>
+                </details>
+                <details>
+                  <summary>Comment générer une synthèse pour votre fiche de poste ?</summary>
+                  <p>Utilisez le <a href="hireme.html">CV interactif (4 questions)</a> : en 30 secondes, il filtre mes réalisations selon vos besoins exacts et propose le bon CV PDF.</p>
+                </details>
+              </div>
+
+              <!-- Easter Egg : Mini-jeu de piratage terminal -->
+              <div class="hack-box">
+                <div class="hack-head">
+                  <span>TERMINAL BONUS : DÉCRYPTER L'ANECDOTE</span>
+                  <button type="button" class="crt-btn-sm" id="hackToggleBtn">LANCER</button>
+                </div>
+                <p class="hack-hint">Bonus ludique (optionnel) : trouvez le mot de passe de 6 lettres en 4 essais pour débloquer une anecdote terrain.</p>
+                <div class="hack-game" id="hackGame" hidden>
+                  <div class="hack-status" id="hackStatus">ESSAIS RESTANTS : ■ ■ ■ ■</div>
+                  <div class="hack-words" id="hackWords"></div>
+                  <div class="hack-log" id="hackLog"></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="ed-tl-item">
-            <span class="ed-tl-date">FORMATIONS &amp; DIPLÔMES</span>
-            <h3>Titre Pro Développeur Web (Bac+2, 2025) &amp; CAP/BEP Alimentaire</h3>
-            <p>Reconversion technique validée en 2025 (full stack &amp; bases de données), complétée par un CAP/BEP Pâtissier, Chocolatier, Confiseur, Glacier (hygiène alimentaire, normes HACCP et chaîne du froid).</p>
+        </section>
+
+        <!-- PANEL 4 : MAP (Carte Grand Est / Luxembourg & Contact) -->
+        <section class="crt-panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+          <div class="map-grid">
+            <div class="radar-card">
+              <div class="radar-head">
+                <span>SECTEUR D'INTERVENTION : GRAND EST &amp; LUXEMBOURG</span>
+                <span id="mapSelected">BASE : MAIZIÈRES-LÈS-METZ</span>
+              </div>
+              <div class="radar-wrap">
+                <svg class="radar-svg" viewBox="0 0 460 320" role="img" aria-label="Carte radar Moselle et Luxembourg">
+                  <defs>
+                    <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="rgba(24,220,104,0.18)"/>
+                      <stop offset="100%" stop-color="rgba(24,220,104,0)"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Grille radar -->
+                  <g class="radar-grid">
+                    <line x1="0" y1="80" x2="460" y2="80"/>
+                    <line x1="0" y1="160" x2="460" y2="160"/>
+                    <line x1="0" y1="240" x2="460" y2="240"/>
+                    <line x1="115" y1="0" x2="115" y2="320"/>
+                    <line x1="230" y1="0" x2="230" y2="320"/>
+                    <line x1="345" y1="0" x2="345" y2="320"/>
+                    <circle cx="230" cy="175" r="55"/>
+                    <circle cx="230" cy="175" r="115"/>
+                    <circle cx="230" cy="175" r="175"/>
+                  </g>
+                  <!-- Frontière France / Luxembourg stylisée -->
+                  <path class="radar-border" d="M25 138 Q135 128 235 134 T435 118"/>
+                  <text x="36" y="122" class="radar-zone">LUXEMBOURG</text>
+                  <text x="36" y="156" class="radar-zone">MOSELLE (FR)</text>
+                  <!-- Axe A31 / A3 -->
+                  <path class="radar-axis" d="M225 280 L228 228 L224 176 L218 112 L248 64"/>
+                  <!-- Balayage radar -->
+                  <g class="radar-sweep-group">
+                    <path d="M230 175 L230 10 A165 165 0 0 1 345 60 Z" fill="url(#radarGlow)"/>
+                  </g>
+                  <!-- Points cliquables -->
+                  <g class="map-pin" data-city="Luxembourg (Kirchberg / Gasperich)" data-info="35 à 45 min via A31/A3 · Pôles IT, finance et sièges européens" tabindex="0" role="button">
+                    <circle cx="248" cy="64" r="7"/>
+                    <text x="262" y="68">LUXEMBOURG / KIRCHBERG</text>
+                  </g>
+                  <g class="map-pin" data-city="Mensdorf (Rotyre)" data-info="Expérience 2026 : Support ERP, Flux B2B &amp; Digitalisation" tabindex="0" role="button">
+                    <circle cx="332" cy="76" r="6"/>
+                    <text x="344" y="80">MENSDORF</text>
+                  </g>
+                  <g class="map-pin" data-city="Esch / Bettembourg" data-info="25 à 30 min · Plateformes logistiques Eurohub Sud &amp; PME" tabindex="0" role="button">
+                    <circle cx="192" cy="108" r="6"/>
+                    <text x="86" y="106">ESCH / BETTEMBOURG</text>
+                  </g>
+                  <g class="map-pin" data-city="Thionville" data-info="15 min · Zone industrielle, logistique et services" tabindex="0" role="button">
+                    <circle cx="224" cy="172" r="6"/>
+                    <text x="238" y="176">THIONVILLE</text>
+                  </g>
+                  <g class="map-pin is-home" data-city="Maizières-lès-Metz (Base)" data-info="Domicile · Permis B, véhiculé · Disponible dès le 22 janvier" tabindex="0" role="button">
+                    <circle cx="228" cy="226" r="8"/>
+                    <text x="242" y="230">MAIZIÈRES-LÈS-METZ (BASE)</text>
+                  </g>
+                  <g class="map-pin" data-city="Metz &amp; Trémery" data-info="15 min · 22 ans Stellantis Trémery, Technopôle &amp; Grand Est" tabindex="0" role="button">
+                    <circle cx="225" cy="278" r="6"/>
+                    <text x="240" y="282">METZ / TRÉMERY</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="radar-info" id="radarInfo">Domicile : Maizières-lès-Metz · Permis B, véhiculé · Mobile sur tout l'axe Metz, Thionville, Luxembourg.</p>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-head">TRANSMISSION RADIO : CONTACT DIRECT</div>
+              <p class="contact-lead">Réponse rapide pour tout poste en <strong>Gestionnaire IT</strong>, <strong>Support Applicatif</strong>, <strong>Digitalisation</strong>, <strong>Coordination Logistique</strong> ou <strong>Team Leader</strong>.</p>
+
+              <div class="contact-actions">
+                <a class="crt-btn crt-btn-primary" href="mailto:gilles.dev57@outlook.fr">
+                  &gt; ENVOYER UN EMAIL : gilles.dev57@outlook.fr
+                </a>
+                <button type="button" class="crt-btn" id="copyEmailBtn">
+                  &gt; COPIER L'ADRESSE EMAIL
+                </button>
+                <a class="crt-btn" href="tel:+33637679995">
+                  &gt; APPELER : 06 37 67 99 95
+                </a>
+                <a class="crt-btn" href="https://www.linkedin.com/in/gilles-ruszczycki/" target="_blank" rel="noopener noreferrer">
+                  &gt; PROFIL LINKEDIN
+                </a>
+                <a class="crt-btn" href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">
+                  &gt; SITE WEB RG EST
+                </a>
+                <a class="crt-btn" href="hireme.html">
+                  &gt; CV INTERACTIF (4 QUESTIONS)
+                </a>
+              </div>
+
+              <div class="archives-box">
+                <span>ARCHIVES DU PORTFOLIO :</span>
+                <a href="journal.html">Version Journal</a>
+                <a href="amazon.html">Version Boutique</a>
+                <a href="portfolio-classique.html">Version Classique</a>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="ed-section ed-reveal" id="realisations">
-        <div class="ed-sec-head">
-          <h2>Sélection de <em>réalisations</em> <small id="projCount"></small></h2>
-          <span>PROJETS CLIENTS · OUTILS TERRAIN · CHANTIERS LEAN</span>
-        </div>
-
-        <div class="ed-toolbar">
-          <div class="ed-filters" id="filters" role="group" aria-label="Filtrer les réalisations"></div>
-          <label class="ed-search">
-            <span class="sr-only">Rechercher un projet</span>
-            <input id="searchInput" type="search" placeholder="Filtrer (React, Lean, ERP, Stripe...)">
-          </label>
-        </div>
-
-        <div class="ed-works-grid" id="cards"></div>
-      </section>
-
-      <section class="ed-section ed-reveal" id="applications">
-        <div class="ed-sec-head">
-          <h2>Applications <em>en ligne</em></h2>
-          <span>CONÇUES &amp; DÉPLOYÉES PAR WEB RG EST</span>
-        </div>
-
-        <div class="ed-apps-grid">
-          <article class="ed-app">
-            <button type="button" class="ed-app-img" data-zoom="assets/img/traduction-app.jpg" aria-label="Agrandir Web RG Est / Traduction">
-              <img src="assets/img/traduction-app.jpg" alt="Capture de Web RG Est Traduction" loading="lazy">
-            </button>
-            <div class="ed-app-body">
-              <div class="ed-work-meta"><span>01 / SAV MULTILINGUE</span><span>EN LIGNE</span></div>
-              <h3>Web RG Est / Traduction</h3>
-              <p>Assistant SAV multilingue (luxembourgeois, allemand, anglais, portugais) avec dictée vocale, choix du ton et retraduction de vérification.</p>
-              <a class="ed-link" href="https://webrgest-traduction.vercel.app" target="_blank" rel="noopener noreferrer">Tester l'application →</a>
-            </div>
-          </article>
-
-          <article class="ed-app">
-            <button type="button" class="ed-app-img" data-zoom="assets/img/lean-app-cover.jpg" aria-label="Agrandir Web RG Est / Logistique">
-              <img src="assets/img/lean-app-cover.jpg" alt="Capture de Web RG Est Logistique" loading="lazy">
-            </button>
-            <div class="ed-app-body">
-              <div class="ed-work-meta"><span>02 / LEAN &amp; TERRAIN</span><span>EN LIGNE</span></div>
-              <h3>Web RG Est / Logistique</h3>
-              <p>Rituel terrain SQCDP en 5 minutes sur mobile : tableau kanban, plan d'actions quotidien et calcul automatique des indicateurs KPI.</p>
-              <a class="ed-link" href="https://webrgest-logistique.vercel.app" target="_blank" rel="noopener noreferrer">Tester l'application →</a>
-            </div>
-          </article>
-
-          <article class="ed-app">
-            <button type="button" class="ed-app-img" data-zoom="assets/img/habilitations-app.png" aria-label="Agrandir Web RG Est / Habilitations">
-              <img src="assets/img/habilitations-app.png" alt="Capture de Web RG Est Habilitations" loading="lazy">
-            </button>
-            <div class="ed-app-body">
-              <div class="ed-work-meta"><span>03 / MANAGEMENT</span><span>EN LIGNE</span></div>
-              <h3>Web RG Est / Habilitations</h3>
-              <p>Suivi des habilitations par poste (standard, sécurité, qualité) et génération automatique des plannings de rotation pour limiter les TMS.</p>
-              <a class="ed-link" href="https://webrgest-habilitations.vercel.app" target="_blank" rel="noopener noreferrer">Tester l'application →</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="ed-section ed-reveal" id="questions">
-        <div class="ed-sec-head">
-          <h2>Questions <em>rapides</em></h2>
-          <span>POUR LES RECRUTEURS &amp; MANAGERS</span>
-        </div>
-
-        <div class="ed-faq">
-          <details open>
-            <summary>Quelle est votre disponibilité et votre zone géographique ?</summary>
-            <p>Je suis disponible en CDI dès le <strong>22 janvier</strong>. Basé à Maizières-lès-Metz (Permis B, véhiculé), j'interviens sur tout l'axe <strong>Metz, Thionville, Luxembourg</strong> (Kirchberg, Esch, Mensdorf, Gasperich, Bettembourg...).</p>
-          </details>
-          <details>
-            <summary>Pourquoi deux profils (Gestionnaire IT et Logistique / Administratif) ?</summary>
-            <p>Mon parcours combine <strong>22 ans d'exploitation logistique</strong> (dont 13 ans de management chez Stellantis) et une <strong>reconversion technique validée Bac+2</strong> appliquée en production chez Rotyre au Luxembourg (ERP Laravel/Vue, flux B2B, support utilisateurs). Les deux CV ATS permettent à chaque recruteur de lire directement ce qui correspond à son poste.</p>
-          </details>
-          <details>
-            <summary>Comment obtenir une synthèse ciblée pour une fiche de poste précise ?</summary>
-            <p>Vous pouvez utiliser le <a href="hireme.html">CV interactif (4 questions)</a> : en 30 secondes, il filtre mes réalisations selon vos besoins exacts et propose le bon CV PDF ATS à télécharger.</p>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <footer class="ed-footer ed-reveal">
-      <div class="ed-footer-main">
-        <div>
-          <p class="ed-kicker">CONTACT DIRECT</p>
-          <h2>Parlons de votre <em>besoin</em>.</h2>
-          <p class="ed-footer-sub">Réponse rapide pour tout poste en Gestionnaire IT, Support Applicatif, Digitalisation, Coordination Logistique ou Team Leader.</p>
-        </div>
-        <div class="ed-contact-links">
-          <a class="ed-btn ed-btn-primary" href="mailto:gilles.dev57@outlook.fr">gilles.dev57@outlook.fr →</a>
-          <a class="ed-btn ed-btn-outline" href="tel:+33637679995">06 37 67 99 95</a>
-          <a class="ed-btn ed-btn-outline" href="https://www.linkedin.com/in/gilles-ruszczycki/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="ed-btn ed-btn-outline" href="https://webrgest.fr" target="_blank" rel="noopener noreferrer">Web RG Est</a>
-        </div>
-      </div>
-      <div class="ed-colophon">
-        <span>© 2027 Gilles Ruszczycki · Maizières-lès-Metz / Luxembourg</span>
-        <div class="ed-colophon-links">
-          <a href="hireme.html">CV Interactif</a>
-          <a href="amazon.html">Version Boutique</a>
-          <a href="portfolio-classique.html">Archive Classique</a>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <div class="ed-lightbox" id="lightbox" aria-hidden="true">
-    <button type="button" id="lightboxClose" aria-label="Fermer l'image">✕</button>
-    <img id="lightboxImg" src="" alt="Capture agrandie">
-  </div>
-
-  <div class="ed-modal" id="techModal" aria-hidden="true">
-    <div class="ed-modal-panel" role="dialog" aria-modal="true" aria-labelledby="techModalTitle">
-      <div class="ed-modal-head">
-        <div>
-          <span class="ed-kicker" id="techModalKicker"></span>
-          <h2 id="techModalTitle"></h2>
-        </div>
-        <button type="button" id="techModalClose" aria-label="Fermer">✕</button>
-      </div>
-      <div class="ed-modal-body" id="techModalBody"></div>
+        <!-- Barre de statut inférieure -->
+        <footer class="crt-footer">
+          <div class="crt-status-left">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusLine">STATUT : DISPONIBLE CDI 22 JANVIER · PROFIL : GESTIONNAIRE IT &amp; SUPPORT</span>
+          </div>
+          <div class="crt-status-right">
+            <span>ZONE : METZ / THIONVILLE / LUXEMBOURG</span>
+            <span class="kbd-hint">TOUCHES 1-4 : ONGLETS</span>
+          </div>
+        </footer>
+      </main>
     </div>
   </div>
 
-  <script src="journal.js?v=1.3"></script>
+  <!-- Lightbox pour agrandir les captures -->
+  <div class="crt-modal" id="lightbox" aria-hidden="true">
+    <div class="crt-modal-panel crt-lightbox-panel" role="dialog" aria-modal="true" aria-label="Capture agrandie">
+      <div class="crt-modal-head">
+        <span id="lightboxTitle">APERÇU CAPTURE</span>
+        <button type="button" id="lightboxClose" aria-label="Fermer l'image">[ X ]</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Capture agrandie">
+    </div>
+  </div>
+
+  <!-- Modale Détail Technique (Burovia) -->
+  <div class="crt-modal" id="techModal" aria-hidden="true">
+    <div class="crt-modal-panel" role="dialog" aria-modal="true" aria-labelledby="techModalTitle">
+      <div class="crt-modal-head">
+        <div>
+          <span class="crt-modal-kicker" id="techModalKicker"></span>
+          <h2 id="techModalTitle"></h2>
+        </div>
+        <button type="button" id="techModalClose" aria-label="Fermer">[ X ]</button>
+      </div>
+      <div class="crt-modal-body" id="techModalBody"></div>
+    </div>
+  </div>
+
+  <script src="retro.js?v=1.0"></script>
 </body>
 </html>
