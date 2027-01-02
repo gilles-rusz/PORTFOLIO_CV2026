@@ -8,7 +8,7 @@ const TRACKS = {
       ['SUPPORT ERP & IT', 92],
       ['DEV WEB FULL STACK', 95],
       ['LOGISTIQUE & LEAN', 90],
-      ['AUTOMATISATION n8n', 85],
+      ['AUTOMATISATION n8n', 50],
       ['MANAGEMENT 25 PERS.', 90]
     ],
     perks: [
